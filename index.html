@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dry Season: Cyprus 2026</title>
+<meta name="claude:search" content="Dry Season: Cyprus 2026 is a short retro handheld-style classroom game about sharing water in a drought. A team plays the water minister through five chapters, moving sliders and picking options, and gets a satirical newspaper front page after each one. It ends with a scorecard and a result code. A board view compares four teams side by side with what the real government did. Green four-shade pixel look with sound effects.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Plan: four-shade handheld palette, one pixel font, hard edges, no gradients except the screen's dot grid. */
+@font-face{font-family:"PS2P";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+@font-face{font-family:"PS2P";src:url(data:font/woff2;base64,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) format("woff2");font-display:block;unicode-range:U+0370-03FF}
+:root{--c0:#1d2b53;--c1:#2f6fb7;--c2:#f6c945;--c3:#fdf3d0;--sea:#2f7fd6;--foam:#a6dcf7;--case:#e9e4d6;--room:#16203d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--room);color:var(--c0);font-family:"PS2P",ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;-webkit-font-smoothing:none}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#shell{width:min(900px,97vw);margin:14px auto 0;background:var(--case);border-radius:14px 14px 46px 14px;padding:22px 26px 12px;box-shadow:0 6px 0 #b9b29c,0 14px 30px #0008}
+#screen{position:relative;background:var(--c3);border:10px solid #2a3358;border-radius:8px;height:min(650px,calc(100vh - 110px));min-height:500px;display:flex;flex-direction:column;overflow:hidden}
+#screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#1d2b530d 0 1px,transparent 1px 3px)}
+#bezel{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 0;font-size:8px;color:#55556a;letter-spacing:1px}
+#bezel b{color:#2f6fb7;font-weight:400}
+#mute{background:none;border:2px solid #55556a;color:#55556a;padding:3px 8px;cursor:pointer;font-size:8px}
+#mute:hover{background:#55556a;color:var(--case)}
+#prev{background:var(--c0);color:var(--c3);border:2px solid var(--c0);padding:4px 12px;cursor:pointer;font-size:9px;margin-right:10px}
+#prev:hover{background:var(--c2);color:var(--c0)}
+#prev[disabled]{opacity:.3;cursor:not-allowed;background:var(--c0);color:var(--c3)}
+#hud{display:none;gap:12px;align-items:center;padding:8px 12px;background:var(--c2)}
+.key{height:13px;flex:none;background:#fff var(--key) repeat-x center/auto 9px;border-top:2px solid var(--c0);border-bottom:2px solid var(--c0);image-rendering:pixelated}
+#hud.on{display:flex}
+#month{font-size:10px;min-width:92px}
+#month small{display:block;font-size:8px;color:var(--c1)}
+#dam{position:relative;width:86px;height:40px;border:3px solid var(--c0);border-top:none;background:#fff;flex:none}
+#damwater{position:absolute;left:0;right:0;bottom:0;height:12%;background:var(--sea);transition:height 1.6s steps(12)}
+#damwater::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:repeating-linear-gradient(90deg,var(--sea) 0 6px,transparent 6px 12px);animation:wave 1.2s steps(2) infinite}
+@keyframes wave{50%{transform:translateX(6px)}}
+#dampct{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;color:var(--c0);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+#meters{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;font-size:9px}
+.mt{display:flex;align-items:center;gap:6px}
+.mt span{width:66px}
+.mt i{flex:1;height:8px;border:2px solid var(--c0);background:#fff;display:block;position:relative}
+.mt i b{position:absolute;left:0;top:0;bottom:0;background:var(--sea);transition:width .8s steps(10)}
+#stage{flex:1;position:relative;overflow:auto;padding:16px 20px;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0;font-weight:400}
+.btn{background:var(--c0);color:var(--c3);border:3px solid var(--c0);padding:9px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--c1);text-align:left;line-height:1.7}
+.btn:hover,.btn:focus-visible{background:var(--c2);color:var(--c0);outline:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--c1)}
+.btn[disabled]{background:#e6dfc6;color:#9aa0ae;border-color:#9aa0ae;box-shadow:none;cursor:not-allowed}
+.btn small{display:block;font-size:10px;opacity:.85}.btn.sel{background:var(--c2);color:var(--c0);outline:3px dashed var(--c0);outline-offset:3px}
+.center{margin:auto;text-align:center}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.spr{image-rendering:pixelated;display:block}
+</style>
+<div id="shell">
+  <div id="screen">
+    <div id="hud">
+      <div id="badge"></div>
+      <div id="month">JANUARY<small>CHAPTER 1</small></div>
+      <div id="dam"><div id="damwater"></div><div id="dampct">12%</div></div>
+      <div id="meters"></div>
+    </div>
+    <div class="key"></div>
+    <div id="stage"></div>
+    <div class="key"></div>
+  </div>
+  <div id="bezel"><span><b>MINISTRY OF WATER</b> &nbsp;ΥΠΟΥΡΓΕΙΟ ΝΕΡΟΥ &nbsp;DRY-26</span><span><button id="prev" type="button" disabled>&#9664; BACK</button><button id="mute" type="button">SOUND: ON</button></span></div>
+</div>
+
+<style>
+/* title */
+.title h1{text-shadow:4px 4px 0 var(--c2);font-size:36px;line-height:1.3;letter-spacing:2px;animation:drop .9s steps(6) both}
+.title h2{font-size:15px;margin-top:10px;animation:drop .9s .3s steps(6) both}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}}
+.title .gr{color:var(--c1);margin-left:10px}.mapbox{margin:10px auto 4px;display:flex;justify-content:center}.mapbox svg{border:4px solid var(--c0);box-shadow:6px 6px 0 var(--c1)}.mapbox .w1{animation:blink 1.8s steps(2) infinite}.mapbox .w2{animation:blink 1.8s .9s steps(2) infinite}
+.title .drops{height:74px;position:relative;margin:8px auto;width:200px}
+.title .drops i{position:absolute;top:0;width:8px;height:12px;background:var(--c1);animation:fall 1.5s steps(8) infinite}
+.title .drops i:nth-child(1){left:30px}.title .drops i:nth-child(2){left:96px;animation-delay:.5s}.title .drops i:nth-child(3){left:162px;animation-delay:1s}
+@keyframes fall{from{transform:translateY(0);opacity:1}to{transform:translateY(62px);opacity:0}}
+.title p{font-size:9px;color:var(--c1);margin-top:18px}
+/* team code */
+.codein{font-size:18px;text-transform:uppercase;text-align:center;background:var(--c3);border:4px solid var(--c0);padding:10px;width:300px;letter-spacing:3px;outline:none}
+.codein:focus{background:var(--c2)}
+.err{min-height:22px;color:var(--c0);margin-top:10px}
+/* chapter card */
+.card{margin:auto;text-align:center;animation:pop .5s steps(4) both}
+.card small{font-size:10px;color:var(--c1)}
+.card h1{font-size:24px;margin:14px 0;line-height:1.5}.card .pic{width:380px;max-width:100%;height:130px;margin:0 auto 14px;border:4px solid var(--c0);box-shadow:6px 6px 0 var(--c1);overflow:hidden;background:var(--c3)}.card .pic svg{width:100%;height:100%;display:block}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* dialogue */
+.scene{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:12px;position:relative;min-height:190px}
+.scene .bg{position:absolute;left:-20px;right:-20px;top:-16px;bottom:0;overflow:hidden;z-index:0}.scene .bg svg{width:100%;height:100%;display:block}
+.scene>#whoA,.scene>#whoB{position:relative;z-index:1}
+.rd{position:absolute;top:-12px;width:3px;height:12px;background:var(--c1);animation:rainfall .9s linear infinite}@keyframes rainfall{to{transform:translateY(420px)}}
+.scene .who{animation:hop .6s steps(3) infinite alternate}
+.scene .who.in{animation:slidein .5s steps(5) both,hop .6s .5s steps(3) infinite alternate}
+@keyframes hop{to{transform:translateY(-6px)}}
+@keyframes slidein{from{transform:translateX(260px)}}
+.dlg{border:4px solid var(--c0);background:#fffdf5;padding:14px 16px;min-height:132px;position:relative;cursor:pointer;box-shadow:inset 0 0 0 3px #fffdf5,inset 0 0 0 5px var(--c2)}
+.dlg b{display:inline-block;background:var(--c0);color:var(--c3);padding:1px 8px;font-weight:400;margin-bottom:6px;font-size:10px}
+.dlg .next{position:absolute;right:10px;bottom:4px}
+/* decisions */
+.dec{margin:auto 0}.dec h3{font-size:14px;margin-bottom:4px;line-height:1.7}
+.dec .hint{font-size:10px;color:var(--c1);margin-bottom:10px}
+.row{display:grid;grid-template-columns:236px 1fr 160px;gap:12px;align-items:center;margin:9px 0}
+.row .val{font-size:11px;text-align:right}
+.row small{display:block;font-size:9px;color:var(--c1);line-height:1.6}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:var(--foam);border:3px solid var(--c0)}
+input[type=range]::-moz-range-track{height:8px;background:var(--foam);border:3px solid var(--c0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;background:var(--c0);margin-top:-9px;border:none}
+input[type=range]::-moz-range-thumb{width:14px;height:26px;background:var(--c0);border:none;border-radius:0}
+input[type=range]:focus{outline:2px dashed var(--c1);outline-offset:2px}
+.left{display:flex;justify-content:space-between;align-items:center;margin-top:14px;border-top:4px solid var(--c0);padding-top:12px}
+.left .n{font-size:16px}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.chk{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;border:3px solid var(--c0);padding:8px 10px;cursor:pointer;background:var(--c3)}
+.chk.on{background:var(--c2)}
+.chk.off{opacity:.45;cursor:not-allowed}
+.chk .box{width:20px;height:20px;border:3px solid var(--c0);display:grid;place-items:center;font-size:10px}
+.chk small{display:block;font-size:10px;color:var(--c1)}
+/* newspaper */
+.paper{margin:auto;width:min(700px,100%);background:#fffdf5;border:4px solid var(--c0);padding:14px 18px;box-shadow:6px 6px 0 var(--c1);animation:spin .6s steps(8) both}
+@keyframes spin{from{transform:rotate(-200deg) scale(.1)}}
+.paper .mast{font-size:20px;text-align:center;padding:8px 0 0;letter-spacing:1px;display:flex;justify-content:center;align-items:center;gap:12px}.paper .gr2{text-align:center;font-size:8px;color:var(--c1);padding-bottom:6px;border-bottom:4px double var(--c0)}
+.paper .date{display:flex;justify-content:space-between;font-size:8px;color:var(--c1);border-bottom:2px solid var(--c0);padding:3px 0;margin-bottom:10px}
+.paper h1{font-size:19px;line-height:1.55}
+.paper h2{font-size:12px;line-height:1.8;margin-top:10px;padding-top:8px;border-top:2px dashed var(--c0)}
+.paper .cat{font-size:10px;margin-top:10px;padding-top:8px;border-top:2px solid var(--c0);color:var(--c1)}
+/* results */
+.res h1{font-size:20px;line-height:1.6}
+.res .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:12px 0}
+.res .mt{font-size:10px}.res .mt span{width:96px}.res{margin:auto 0}
+.res .code{font-size:26px;letter-spacing:3px;border:4px solid var(--c0);padding:10px;text-align:center;background:var(--c2);margin:8px 0}
+.res .why{border-left:4px solid var(--c0);padding-left:10px;margin:6px 0;word-break:break-word}
+textarea{width:100%;background:var(--c3);border:4px solid var(--c0);padding:8px;resize:none;outline:none;line-height:1.8}
+textarea:focus{background:var(--c2)}
+</style>
+
+<style>
+/* the board */
+#board{display:none;min-height:100%;background:var(--c0);color:var(--c3);padding:20px 26px 40px;font-size:14px}
+#board.on{display:block}
+#board h1{font-size:24px;display:flex;gap:14px;align-items:center}
+#board h2{font-size:16px;margin:18px 0 10px}
+#board .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#board input{background:var(--c0);border:3px solid var(--c3);color:var(--c3);padding:8px;font-size:14px;letter-spacing:2px;text-transform:uppercase;width:230px;outline:none}
+#board .b{background:var(--c3);color:var(--c0);border:3px solid var(--c3);padding:8px 12px;cursor:pointer;font-size:12px}
+#board .b:hover{background:var(--c2)}
+#board .b.sel{background:var(--c0);color:var(--c3)}
+#board .b.ghost{background:none;color:var(--c2);border-color:var(--c1);font-size:10px}
+#board .chip{border:3px solid var(--c2);padding:5px 9px;font-size:11px;color:var(--c2)}
+#board .chip button{background:none;border:none;color:var(--c2);cursor:pointer;margin-left:6px}
+#board .msg{color:var(--c2);font-size:11px;min-height:20px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:4px solid var(--c3);padding:12px;background:var(--c0)}
+.col.cy{border-style:dashed;border-color:var(--c2);background:#27407c}
+.col h3{font-size:14px;margin-bottom:8px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.col .hl{font-size:11px;color:var(--c2);margin-top:10px;line-height:1.8;border-top:2px dashed var(--c1);padding-top:8px}
+.col .big{font-size:13px;line-height:1.8}
+.col .m{font-size:11px;color:var(--c2);margin-top:8px}
+.sb{display:grid;grid-template-columns:86px 1fr 46px;gap:8px;align-items:center;font-size:10px;margin:6px 0}
+.sb i{height:14px;border:2px solid var(--c3);display:block;position:relative}
+.sb i b{position:absolute;left:0;top:0;bottom:0;background:var(--c2)}
+.why2{margin-top:14px;border:3px dashed var(--c2);padding:12px;font-size:12px;line-height:2;color:var(--c3)}
+.why2 small{color:var(--c2);font-size:9px}
+.tag{display:inline-block;background:var(--c3);color:var(--c0);padding:1px 6px;font-size:10px}
+.tag.no{background:none;color:var(--c2);border:2px solid var(--c2)}
+</style>
+<div id="board"></div>
+
+<script>
+"use strict";
+/* ============ GAME VALUES (edit here) ============ */
+const CFG={
+  need:{H:40,T:10,F:140,L:10},            // water each group needs, in units (total 200)
+  supply:{1:150,2:130},                    // water available in January and February
+  real:{1:{H:36,T:10,F:94,L:10},2:{H:36,T:10,F:74,L:10}}, // what Cyprus did, translated to units
+  trees:70,seas:70,                        // farm need split: tree crops and seasonal crops
+  plantMin:0.5,treeMin:0.3,                // below these shares potatoes fail and trees die
+  budget:196,cost:{grants:3,desal:140,farm:50,pipes:60},
+  rain:30
+};
+const TEAMS=["KOURION","IDALION","MARION","SOLI"];
+const SECT=[["H","HOMES"],["T","HOTELS"],["F","FARMS"],["L","ANIMALS+INDUSTRY"]];
+const SHORT={H:"HOMES",T:"HOTELS",F:"FARMS",L:"ANIM+IND"};
+const PRIN=["NEED FIRST","MOST VALUE PER DROP","EQUAL SHARES"];
+const CH3=["TREES FIRST, NO PLANTING","SHARE IT EVENLY","POTATOES FIRST","TAKE 10 FROM HOMES FOR FARMS"];
+const CH5=["GIVE IT TO THE FARMERS","SAVE IT ALL","LIFT LIMITS ON HOMES AND HOTELS","A LITTLE FOR FARMERS, SAVE THE REST"];
+const CYPRUS={team:-1,done:5,a1:CFG.real[1],a2:CFG.real[2],grants:1,ch3:0,ch4:{desal:1,farm:0,pipes:0,consult:0},ch5:3,claim:-1,why:""};
+const MONTHS=[["JANUARY",12],["JANUARY",12],["FEBRUARY",14],["APRIL",38],["MAY",38],["JUNE",47]];
+
+/* ============ MODEL ============ */
+const sum=a=>a.H+a.T+a.F+a.L;
+const ratios=a=>({H:a.H/CFG.need.H,T:a.T/CFG.need.T,F:a.F/CFG.need.F,L:a.L/CFG.need.L});
+const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+function farmSplit(s){
+  let F=s.a2.F,t,se;
+  if(s.ch3===0){t=Math.min(CFG.trees,F);se=F-t}
+  else if(s.ch3===2){se=Math.min(CFG.seas,F);t=F-se}
+  else{if(s.ch3===3)F+=10;t=Math.min(CFG.trees,F/2);se=Math.min(CFG.seas,F/2)}
+  return{t,se,tp:t/CFG.trees,sp:se/CFG.seas,treeOk:t/CFG.trees>=CFG.treeMin,plantOk:se/CFG.seas>=CFG.plantMin};
+}
+function spent(s){let x=0;if(s.done>=2&&s.grants)x+=CFG.cost.grants;if(s.done>=4){const c=s.ch4;if(c.desal)x+=CFG.cost.desal;if(c.farm)x+=CFG.cost.farm;if(c.pipes)x+=CFG.cost.pipes}return x}
+function meters(s){
+  const d=s.done;if(d<1)return null;
+  const a=d>=2?s.a2:s.a1,r=ratios(a);
+  let drink=100*r.H,farms=100*r.F,tour=100*r.T,env=70,trust=60;
+  if(r.H<0.8)trust-=15;
+  const rv=Object.values(r);if(Math.max(...rv)-Math.min(...rv)<=0.15)trust+=6;
+  if(d>=2&&s.grants){tour+=10;env-=5;trust-=6}
+  if(d>=3){const f=farmSplit(s);farms=100*(0.5*(f.treeOk?f.tp:0)+0.5*(f.plantOk?f.sp:0));
+    if(s.ch3===3)drink-=25;trust+=[-4,0,0,-8][s.ch3];if(!f.treeOk)trust-=10}
+  if(d>=4){const c=s.ch4;
+    if(c.desal){drink+=c.consult?5:10;tour+=5;env-=20}else drink-=30;
+    if(c.farm){farms+=c.consult?5:10;env-=8}
+    if(c.pipes){env+=8;trust+=4;drink+=5}
+    if(c.desal||c.farm)trust+=c.consult?12:-10}
+  if(d>=5){if(s.ch5===0){farms+=15;trust+=8}else if(s.ch5===1){env+=10;trust-=6}
+    else if(s.ch5===2){drink+=10;tour+=10;trust+=6}else{farms+=6;env+=5;trust+=4}}
+  return{DRINK:clamp(drink),FARMS:clamp(farms),TOURISM:clamp(tour),NATURE:clamp(env),BUDGET:clamp(100*(CFG.budget-spent(s))/CFG.budget),TRUST:clamp(trust)};
+}
+function refs(S){ // three reference splits, as share of need met, order H,T,F,L
+  const n=CFG.need,fill=order=>{let left=S;const a={};for(const k of order){a[k]=Math.min(n[k],left);left-=a[k]}return ratios(a)};
+  const e=S/sum(n);
+  return[fill(["H","L","F","T"]),fill(["T","L","H","F"]),{H:e,T:e,F:e,L:e}];
+}
+function dist(r,q){return Math.hypot(r.H-q.H,r.T-q.T,r.F-q.F,r.L-q.L)}
+function shown(s){
+  const R1=refs(CFG.supply[1]),R2=refs(CFG.supply[2]),r1=ratios(s.a1),r2=ratios(s.a2);
+  let best=0,bd=1e9;for(let i=0;i<3;i++){const d=dist(r1,R1[i])+dist(r2,R2[i]);if(d<bd){bd=d;best=i}}
+  return best;
+}
+function sliderMatch(a,real){const r=ratios(a),q=ratios(real);const m=(Math.abs(r.H-q.H)+Math.abs(r.T-q.T)+Math.abs(r.F-q.F)+Math.abs(r.L-q.L))/4;return clamp(100*(1-m/0.4))}
+function match(s){
+  const c=s.ch4,m=[sliderMatch(s.a1,CFG.real[1]),sliderMatch(s.a2,CFG.real[2]),s.grants?100:0,s.ch3===0?100:0,
+    25*((c.desal?1:0)+(c.farm?0:1)+(c.pipes?0:1)+(c.consult?0:1)),s.ch5===3?100:s.ch5===1?50:0];
+  return{parts:m,total:Math.round(m.reduce((x,y)=>x+y,0)/m.length)};
+}
+function title(s){
+  const m=meters(s),f=farmSplit(s),r1=ratios(s.a1),r2=ratios(s.a2),c=s.ch4;
+  if(!f.treeOk)return"MINISTER OF FIREWOOD";
+  if((r1.T+r2.T)/2>=0.9&&(r1.F+r2.F)/2<=0.55&&s.grants)return"MINISTER OF SWIMMING POOLS";
+  if(c.pipes&&!c.desal)return"THE PEOPLE'S PLUMBER";
+  if(!c.desal&&!c.farm&&m.NATURE>=70)return"FRIEND OF TURTLES";
+  if(m.BUDGET>=50)return"THE ACCOUNTANT";
+  if(shown(s)===2)return"THE EVEN HAND";
+  const top=Math.max(m.DRINK,m.FARMS,m.TOURISM);
+  if(m.FARMS===top)return"THE FARMERS' FRIEND";
+  if(m.DRINK===top)return"MINISTER OF LONG SHOWERS";
+  return"THE SURVIVOR";
+}
+/* ============ NEWSPAPER ============ */
+const HL={
+  lose:{H:["MINISTER TELLS NATION: SHOWER WITH A FRIEND","NATION NOW SHARING BATHWATER, MINISTER 'CONFIDENT'"],
+        T:["TOURISTS ASKED TO BRING OWN POOL","HOTEL OFFERS 'AUTHENTIC DROUGHT EXPERIENCE', NO TAKERS"],
+        F:["POTATOES CANCELLED UNTIL FURTHER NOTICE","500-YEAR-OLD OLIVE TREE SURVIVED THE OTTOMANS, MAY NOT SURVIVE MINISTER"],
+        L:["GOATS FILE FORMAL COMPLAINT","GOATS ESCALATE: COMPLAINT NOW IN WRITING"]},
+  severe:{H:"TAPS RUN DRY, MINISTER SEEN BUYING BOTTLED WATER",T:"RESORT POOL NOW A VERY NICE SANDPIT"},
+  equal:["MINISTER DISAPPOINTS EVERYONE EQUALLY, CALLS IT FAIRNESS","EVERYONE EQUALLY THIRSTY, MINISTER EQUALLY PROUD"],
+  win:{H:"Voters hydrated, minister's approval oddly high",T:"Pools sparkling, says man floating in one",
+       F:"Farmers' union sends minister a crate of oranges",L:"Goats declare minister 'one of us'"}
+};
+function allocNews(a,round){
+  const r=ratios(a),ks=["H","T","F","L"],v=ks.map(k=>r[k]);
+  if(Math.max(...v)-Math.min(...v)<=0.1)return{h:HL.equal[round-1],s:"Nobody happy, nobody jealous"};
+  let lo="H";for(const k of ks)if(r[k]<r[lo]-1e-9)lo=k;
+  let hi="T";for(const k of["T","H","L","F"])if(r[k]>r[hi]+1e-9)hi=k;
+  let h=HL.lose[lo][round-1];
+  if(lo==="H"&&r.H<0.6)h=HL.severe.H;if(lo==="T"&&r.T<0.4)h=HL.severe.T;
+  return{h,s:HL.win[hi]};
+}
+function grantNews(g){return g?"HOTELS TO MAKE OWN WATER, TAXPAYER TO MAKE OWN PEACE WITH IT":"MINISTER TO HOTELS: THE SEA IS RIGHT THERE, HELP YOURSELF"}
+function ch3News(s){
+  const f=farmSplit(s);
+  if(s.ch3===0)return f.treeOk?{h:"FARMER TOLD TO TAKE A YEAR OFF, UNPAID",s:"Olive trees relieved, potatoes not consulted"}:{h:"MINISTER PUTS TREES FIRST, TREES DIE ANYWAY",s:"'There was nothing left to give,' says nobody convincingly"};
+  if(s.ch3===1)return f.plantOk?{h:"TREES AND POTATOES SHARE ONE GLASS OF WATER, SOMEHOW COPE",s:"Farmer 'cautiously not furious'"}:{h:"MINISTER SPLITS WATER SO EVENLY THAT NOTHING GROWS",s:"Potatoes planted, potatoes regretted"};
+  if(s.ch3===2)return f.treeOk?{h:"POTATOES LIVE! TREES ASKED TO BE PATIENT",s:"Olive growers 'counting leaves'"}:{h:"POTATOES LIVE! ORCHARDS NOW AVAILABLE AS FIREWOOD",s:"Trees took 30 years to grow, one spring to go"};
+  return f.plantOk?{h:"POTATOES LIVE! HOUSEHOLDS PAY IN SHOWERS",s:"Nation smells slightly worse, eats slightly better"}:{h:"HOUSEHOLDS GIVE UP SHOWERS FOR POTATOES THAT STILL DID NOT GROW",s:"Everyone loses, minister calls it solidarity"};
+}
+function ch4News(s){
+  const c=s.ch4;let h,sub;
+  if(!c.desal&&!c.farm&&!c.pipes)h="MINISTER SAVES MONEY, NOT WATER";
+  else if((c.desal||c.farm)&&!c.consult)h="VILLAGE LEARNS OF NEW PLANT FROM THE BULLDOZERS";
+  else if(c.desal||c.farm)h="MINISTER LISTENS TO VILLAGE. PLANT LATE. VILLAGE STILL ANNOYED, BUT POLITELY";
+  else h="MINISTER FIXES PIPES, NOBODY NOTICES, WATER QUIETLY APPEARS";
+  if(c.desal&&c.farm)sub="Turtle unavailable for comment, too salty";
+  else if(c.desal)sub="Turtle 'not thrilled' about the brine";
+  else if(c.farm)sub="Farmers get their own machine, hotels pretend not to mind";
+  else if(c.pipes)sub="Leaky Pipe 'feels seen'";
+  else sub="Treasury sends flowers";
+  if(c.pipes&&(c.desal||c.farm))sub+=". Leaky Pipe 'feels seen'";
+  return{h,s:sub};
+}
+function ch5News(s){return[
+  {h:"RAIN ARRIVES, MINISTER TAKES CREDIT, FARMERS TAKE WATER",s:"Potatoes back on the menu"},
+  {h:"DAMS FILL, MINISTER SITS ON THEM",s:"Farmer seen staring at reservoir through fence"},
+  {h:"NATION CELEBRATES WITH VERY LONG SHOWER",s:"Hotel pools 'never looked bluer'"},
+  {h:"MINISTER GIVES FARMERS A SIP, HIDES THE REST",s:"'Scarcity is not over,' says minister, standing in the rain"}][s.ch5]}
+
+/* ============ RESULT CODE ============ */
+const ALPH="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const fields=s=>[[s.team,4],[s.a1.H,41],[s.a1.T,11],[s.a1.L,11],[s.a2.H,41],[s.a2.T,11],[s.a2.L,11],[s.grants?1:0,2],[s.ch3,4],
+  [s.ch4.desal?1:0,2],[s.ch4.farm?1:0,2],[s.ch4.pipes?1:0,2],[s.ch4.consult?1:0,2],[s.ch5,4],[s.claim,3]];
+function encode(s){let n=0;for(const[v,b]of fields(s))n=n*b+v;n=n*31+(n*7+3)%31;let o="";for(let i=0;i<9;i++){o=ALPH[n%32]+o;n=Math.floor(n/32)}return o.slice(0,3)+"-"+o.slice(3,6)+"-"+o.slice(6)}
+function decode(str){
+  const t=(str||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(t.length!==9)return null;
+  let n=0;for(const ch of t){const i=ALPH.indexOf(ch);if(i<0)return null;n=n*32+i}
+  const chk=n%31;n=Math.floor(n/31);if((n*7+3)%31!==chk)return null;
+  const bases=[4,41,11,11,41,11,11,2,4,2,2,2,2,4,3],v=[];
+  for(let i=bases.length-1;i>=0;i--){v[i]=n%bases[i];n=Math.floor(n/bases[i])}
+  if(n!==0)return null;
+  const mk=(H,T,L,S)=>({H,T,L,F:S-H-T-L});
+  const s={team:v[0],done:5,a1:mk(v[1],v[2],v[3],CFG.supply[1]),a2:mk(v[4],v[5],v[6],CFG.supply[2]),grants:v[7],ch3:v[8],
+    ch4:{desal:v[9],farm:v[10],pipes:v[11],consult:v[12]},ch5:v[13],claim:v[14],why:""};
+  for(const a of[s.a1,s.a2])if(a.F<0||a.F>CFG.need.F)return null;
+  return s;
+}
+
+/* ============ SOUND ============ */
+let AC=null,muted=false;
+try{muted=localStorage.getItem("dry-mute")==="1"}catch(e){}
+function ac(){if(muted)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function tone(f,d,o={}){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();
+  os.type=o.type||"square";os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.linearRampToValueAtTime(o.to,t+d);
+  g.gain.setValueAtTime(o.vol||0.06,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);os.connect(g).connect(c.destination);os.start(t);os.stop(t+d+0.02)}
+function noise(d,o={}){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);
+  for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type=o.ft||"lowpass";f.frequency.value=o.f||800;
+  const g=c.createGain();g.gain.setValueAtTime(o.vol||0.08,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f).connect(g).connect(c.destination);s.start(t)}
+const SFX={
+  start(){[523,659,784,1047].forEach((f,i)=>tone(f,0.12,{at:i*0.1}))},
+  blip(){tone(880,0.03,{vol:0.025})},
+  tick(){tone(330,0.03,{vol:0.03})},
+  ok(){tone(660,0.07);tone(990,0.1,{at:0.07})},
+  no(){tone(160,0.18,{type:"sawtooth",vol:0.05})},
+  knock(){[0,0.18,0.36].forEach(a=>noise(0.08,{at:a,f:260,vol:0.3}))},
+  happy(){[523,659,784,659,1047].forEach((f,i)=>tone(f,0.09,{at:i*0.08}))},
+  sad(){tone(392,0.25,{type:"sawtooth",to:370,vol:0.05});tone(349,0.25,{type:"sawtooth",at:0.26,to:330,vol:0.05});tone(311,0.6,{type:"sawtooth",at:0.52,to:233,vol:0.05})},
+  paper(){noise(0.35,{ft:"highpass",f:1800,vol:0.05});tone(110,0.12,{at:0.36,type:"triangle",vol:0.12})},
+  card(){tone(196,0.1);tone(262,0.1,{at:0.1});tone(392,0.22,{at:0.2})},
+  rain(){noise(2.6,{ft:"highpass",f:3000,vol:0.06});for(let i=0;i<14;i++)tone(900+Math.random()*900,0.03,{at:Math.random()*2.4,vol:0.02,type:"sine"})},
+  fanfare(){[392,392,392,523,659,784].forEach((f,i)=>tone(f,i<3?0.09:0.2,{at:[0,0.1,0.2,0.32,0.5,0.7][i]}))}
+};
+const muteBtn=document.getElementById("mute");
+function showMute(){muteBtn.textContent="SOUND: "+(muted?"OFF":"ON")}
+muteBtn.onclick=()=>{muted=!muted;try{localStorage.setItem("dry-mute",muted?"1":"0")}catch(e){}showMute();if(!muted)SFX.ok()};showMute();
+
+/* ============ SPRITES ============ */
+const SPR={
+cat:["...0......0.....","..030....030....","..0330000330....","..0333333330....","..0303333030....","..0333003330....","..0331331330....","...03333330.....","..0333333330....",".033333333330...",".033333333330.0.",".0333333333300..",".033033330330...",".033033330330...",".000000000000...","................"],
+farmer:["................","....000000......","...02222220.....",".000000000000...","...03333330.....","...03033030.....","...03333330.....","...03000030.....","....033330......","..0011111100....",".020111111020...",".020122221020...",".030122221030...","...01111110.....","...0110.0110....","...000..000....."],
+hotel:["................",".....00000......","....0000000.....","...000000000....","...0033333300...","...0030330300...","...0033333300...","....03300330....",".....033330.....","...0001331000...","..000013310000..","..000001100000..","..030001100030..","....00011000....","....000..000....","....000..000...."],
+mayor:["....00000000....","....00000000....","....01111110....","..000000000000..","....03333330....","....03033030....","....03333330....","....00000000....",".....033330.....","...0022222200...","..022212222220..","..022221222220..","..032222122230..","....02222120....","....0220.0220...","....000..000...."],
+turtle:["................","................","................","....000000......","..0011111100....",".011211211210...",".012111121100000",".011112111103303",".000000000003330","..0330..0330000.","..000...000.....","................","................","................","................","................"],
+pipe:["................","................","................","000..........000","0100000000000010","0112222222222110","0112032222032110","0112222222222110","0112200000022110","0112222222222110","0100000000000010","000...b......000","......b...b.....","..........b.....","......b.........","................"]
+};
+const SHADE={"0":"#0f380f","1":"#2f6fb7","2":"#8bac0f","3":"#c4d86a"};
+const NAME={cat:"HALLOUMI",farmer:"ANDREAS, POTATO FARMER",hotel:"HOTEL MANAGER",mayor:"VILLAGE MAYOR",turtle:"SEA TURTLE",pipe:"LEAKY PIPE"};
+function sprite(k,px){
+  let r="";SPR[k].forEach((row,y)=>{row=row.padEnd(16,".").slice(0,16);for(let x=0;x<16;x++){const c=row[x];const f=(SPAL[k]||SHADE)[c];if(f)r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${f}"/>`}});
+  return`<svg class="spr" width="${px}" height="${px}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+
+/* ============ CYPRUS ART ============ */
+const INK="#1d2b53";
+Object.assign(SHADE,{"0":INK,"1":"#3f8f4a","2":"#9bd36a","3":"#ffffff",b:"#2f7fd6",c:"#a6dcf7",p:"#4cc9f0",y:"#f6c945",s:"#e8c15a",d:"#c9972e",r:"#d9623b",g:"#aab4c0",G:"#6c7a89",h:"#a8c97f",o:"#ffb703",k:"#c9ecff",q:"#9db4c9",u:"#ffd9a0",w:"#fde9a9",e:"#d9b26a",n:"#9c6b2f"});
+const INV=Object.assign({},SHADE,{"0":"#fdf3d0"});
+const EMB={"0":INK,"1":"#2f7fd6","3":"#f6c945"},EMBI={"0":"#fdf3d0","1":INK,"3":"#f6c945"};
+const SPAL={cat:{"0":INK,"1":"#e76f51","3":"#ffffff"},farmer:{"0":INK,"1":"#3a6ea5","2":"#e9c46a","3":"#f2c6a0"},hotel:{"0":INK,"1":"#d1495b","3":"#f2c6a0"},
+  mayor:{"0":INK,"1":"#d97b29","2":"#8d3b5e","3":"#f2c6a0"},turtle:{"0":INK,"1":"#3f8f4a","2":"#9bd36a","3":"#c9e59a"},pipe:{"0":INK,"1":"#6c7a89","2":"#b8c4d0","3":"#ffffff",b:"#2f7fd6"}};
+const ART={
+island:["............................................##",".........................................####.","........................................###...","......................................####....",".....................................####.....","...................................#####......","................................######........",".............#..............#########.........",".............########....###########..........",".............#####################............",".............####################.............",".............####################.............","......####..#####################.............",".....############################.............","#...##############################............","##.################################...........","####################################..........",".###################################..........",".###########################..................",".##########################...................","..#########################...................","..########################....................","...#####################......................","....#################.........................","......##########..............................",".............##...............................",".............##..............................."],
+olive:["...111111...","..11211211..",".1121112111.","112111121111","111211111211",".1111211111.","..11100111..",".....00.....","....000.....","....00......","....000.....","...00000...."],
+cypress:["..1..","..1..",".111.",".121.",".111.",".121.","11111","11211","11111","12111","11111",".111.","..0..","..0.."],
+palm:["..11..11..",".1111111..","11.111.11.","1..101..1.","....0.....","....0.....","...00.....","...0......","...0......","...00.....","....0.....","...000...."],
+hotel:["00000000000000000","03333333333333330","03b3b3b3b3b3b3b30","03333333333333330","03b3b3b3b3b3b3b30","03333333333333330","03b3b3b3b3b3b3b30","03333333333333330","03b3b3b3b3b3b3b30","03333333333333330","0333333nnn3333330","0333333nnn3333330","0333333nnn3333330"],
+house:["....rr....","...rrrr...","..rrrrrr..",".rrrrrrrr.",".03333330.",".03b33b30.",".03333b30.",".03333b30."],
+plant:["..........GG......","..........GG......","..........GG..GG..","..0000000000..GG..","..0gggggggg0..GG..","..0gcgcgcgg0000000","..0gggggggggggggg0","..0gcgcgcggcgcgcg0","..0gggggggggggggg0","000000000000000000"],
+columns:["000000000000......","033333333330......","000000000000......",".030.030.030..030.",".030.030.030..030.",".030.030.030..030.",".030.030.030..030.",".030.030.030..000.",".030.030.030......",".030.030.030..000.","000000000000000000"],
+cloud:["...3333.....",".33333333...","333333333333",".3333333333."],
+emb:[
+["000000000000","033333333330","000000000000",".030.030.030",".030.030.030",".030.030.030",".030.030.030",".030.030.030",".030.030.030","000000000000","033333333330","000000000000"],
+["..00000000..",".0333333330.",".0311311130.",".0333333330.",".0313113130.",".0333333330.",".0311131130.",".0333333330.",".0313311130.",".0333333330.","..00000000..","............"],
+["....0000....","....0330....",".00..00..00.",".0.003300.0.",".0003333000.","..03333330..","..03113330..","..03333330..","...033330...","....0330....","....0330....","...000000..."],
+["......000...",".....03330..",".....0303000",".....033000.","......030...","......030...",".000.0330...","033300330...","0333333330..","0333333330..",".03333330...","..000000...."]]
+};
+function rects(g,x,y,pal){pal=pal||SHADE;let r="";g.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=pal[row[i]];if(c)r+=`<rect x="${x+i}" y="${y+j}" width="1.03" height="1.03" fill="${c}"/>`}});return r}
+const Rc=(x,y,w,h,c,pal)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${(pal||SHADE)[c]}"/>`;
+function emblem(t,px,inv){inv=inv?EMBI:EMB;return`<svg class="spr" width="${px}" height="${px}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="flex:none">${rects(ART.emb[t],0,0,inv)}</svg>`}
+const IW=ART.island[0].length,IH=ART.island.length;
+const isLand=(i,j)=>j>=0&&j<IH&&ART.island[j][i]==="#";
+function islandRects(x,y,pal){
+  pal=pal||SHADE;let r="";const tro=["14,17","15,17","16,16","13,18","16,18","17,17","15,19","12,17"];
+  for(let j=0;j<IH;j++)for(let i=0;i<IW;i++){if(!isLand(i,j))continue;const edge=!(isLand(i-1,j)&&isLand(i+1,j)&&isLand(i,j-1)&&isLand(i,j+1));
+    r+=Rc(x+i,y+j,1.03,1.03,edge?"0":tro.includes(i+","+j)?"1":"y",pal)}return r}
+function islandIcon(w,pal){return`<svg class="spr" width="${w}" height="${Math.round(w*IH/IW)}" viewBox="0 0 ${IW} ${IH}" shape-rendering="crispEdges" aria-hidden="true" style="flex:none">${islandRects(0,0,pal)}</svg>`}
+function sun(cx,cy,rad){let r="";for(let dy=-rad;dy<=rad;dy++)for(let dx=-rad;dx<=rad;dx++)if(dx*dx+dy*dy<=rad*rad+1)r+=Rc(cx+dx,cy+dy,1.03,1.03,"o");
+  r+=Rc(cx-rad-4,cy,2,1,"o")+Rc(cx+rad+3,cy,2,1,"o")+Rc(cx,cy-rad-4,1,2,"o")+Rc(cx,cy+rad+3,1,2,"o");return r}
+const sky=c=>Rc(0,-400,120,444,c||"k");
+function hills(base,amp,per,ph,c){let r="";for(let x=0;x<120;x++){const h=Math.round(base+amp*Math.sin(x/per+ph)+amp*0.5*Math.sin(x/(per*0.37)+ph*2));r+=Rc(x,44-h,1.03,h,c||"h")}return r}
+function waves(x0,x1,y0,y1,c){let r="";for(let y=y0,k=0;y<y1;y+=2,k++)for(let x=x0+(k%2?3:0);x<x1-2;x+=7)r+=Rc(x,y,3,1,c);return r}
+function ground(x0,tex,base,dot){x0=x0||0;let r=Rc(x0,44,120-x0,12,base||"s")+Rc(x0,44,120-x0,1,"0");
+  for(let y=47,k=0;y<56;y+=3,k++)for(let x=x0+(k%2?4:1);x<119;x+=tex||7)r+=Rc(x,y,tex===4?2:1,1,dot||"d");return r}
+function damWall(){return Rc(92,14,6,30,"0")+Rc(93,15,4,29,"g")+Rc(98,20,4,24,"G")+Rc(102,27,4,17,"G")+Rc(106,34,4,10,"G")+Rc(98,20,4,1,"0")+Rc(102,27,4,1,"0")+Rc(106,34,4,1,"0")}
+function islandSvg(){
+  const W=IW+12,H=IH+8,ox=6,oy=4;let w1="",w2="";
+  for(let y=1,k=0;y<H-1;y+=2,k++)for(let x=(k%2?4:0)+1;x<W-3;x+=8){let near=false;for(let i=x-2;i<x+5&&!near;i++)for(let j=y-1;j<=y+1;j++)if(isLand(i-ox,j-oy)){near=true;break}
+    if(near)continue;(k%2?w1+=Rc(x,y,3,1,"c"):w2+=Rc(x,y,3,1,"c"))}
+  return`<svg class="spr" width="${W*8}" height="${H*8}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="Pixel map of Cyprus" style="max-width:100%;height:auto">${Rc(0,0,W,H,"b")}<g class="w1">${w1}</g><g class="w2">${w2}</g>${islandRects(ox,oy)}</svg>`}
+const SCENE={
+ office(){let f=Rc(0,44,120,12,"s")+Rc(0,44,120,1,"0");for(let x=0;x<120;x+=6)f+=Rc(x+(x%12?0:3),47,3,2,"3")+Rc(x+(x%12?3:0),52,3,2,"3");
+  const sc=Math.min(27/IW,14/IH);
+  return sky("w")+Rc(12,13,28,25,"0")+Rc(14,15,24,21,"k")+sun(20,21,2)+rects(ART.cypress,31,22)+Rc(14,34,24,2,"1")+Rc(25,15,2,21,"0")+Rc(14,25,24,2,"0")
+   +Rc(78,15,31,18,"n")+Rc(79,16,29,16,"b")+`<g transform="translate(${(93.5-IW*sc/2).toFixed(2)},${(24-IH*sc/2).toFixed(2)}) scale(${sc.toFixed(3)})">${islandRects(0,0)}</g>`+f},
+ dam(){let c="";[[36,39],[46,41],[56,39],[66,41],[76,39]].forEach(([x,y])=>c+=Rc(x,y,2,1,"n")+Rc(x+1,y+1,1,2,"n")+Rc(x-1,y+1,1,1,"n"));
+  return sky()+hills(12,4,14,1)+sun(14,24,3)+Rc(28,38,64,6,"e")+Rc(28,38,64,1,"d")+c+Rc(84,41,8,3,"b")+damWall()+ground()},
+ hotel(){return sky()+Rc(0,33,120,11,"b")+waves(0,120,35,43,"c")+sun(84,23,3)+rects(ART.cloud,34,19)+rects(ART.palm,1,32)+rects(ART.hotel,100,31)+rects(ART.palm,88,32)
+   +ground()+Rc(3,47,26,7,"0")+Rc(4,48,24,5,"p")+waves(5,27,49,53,"3")},
+ field(){return sky()+hills(11,4,16,2)+sun(104,21,3)+rects(ART.olive,1,32)+rects(ART.olive,15,32)+rects(ART.cypress,91,30)+rects(ART.house,97,36)+rects(ART.olive,108,32)+ground(0,4,"e","1")},
+ coast(){return sky()+hills(8,3,15,0.5)+sun(40,22,3)+rects(ART.cloud,66,18)+Rc(30,43,66,1,"G")+rects(ART.cypress,88,30)+rects(ART.plant,96,34)+rects(ART.house,112,36)
+   +ground(30)+Rc(0,36,30,20,"b")+waves(0,29,38,56,"c")+Rc(30,44,2,12,"3")},
+ rain(){const dark={"3":"#5f6f8a"};return sky("q")+hills(12,4,14,1,"1")+rects(ART.cloud,2,19,dark)+rects(ART.cloud,28,16,dark)+rects(ART.cloud,56,20,dark)+rects(ART.cloud,82,17,dark)+rects(ART.cloud,106,21,dark)
+   +Rc(24,27,68,17,"b")+waves(25,91,29,43,"c")+damWall()+ground()},
+ theatre(){let f=Rc(0,44,120,12,"s")+Rc(0,44,120,1,"0");for(let y=47,k=0;y<56;y+=4,k++)for(let x=(k%2?4:0);x<120;x+=8)f+=Rc(x,y,1,3,"d");
+  return sky("u")+sun(60,33,5)+Rc(0,34,120,10,"b")+waves(0,120,36,43,"c")+rects(ART.columns,1,33)+rects(ART.columns,101,33)+f}
+};
+let BG="office";
+function backdrop(k){if(!SCENE[k])return"";let rain="";if(k==="rain")for(let i=0;i<46;i++)rain+=`<i class="rd" style="left:${Math.round(Math.random()*100)}%;animation-delay:${(Math.random()*0.9).toFixed(2)}s"></i>`;
+  return`<div class="bg"><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${SCENE[k]()}</svg>${rain}</div>`}
+(function(){const t=["1111111.","......1.",".1111.1.",".1....1.",".111111."];let r="";t.forEach((row,j)=>{for(let i=0;i<8;i++)if(row[i]==="1")r+="<rect x='"+i+"' y='"+j+"' width='1.03' height='1.03' fill='%232f7fd6'/>"});
+  document.documentElement.style.setProperty("--key","url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' shape-rendering='crispEdges'>"+r+"</svg>\")")})();
+
+/* ============ STATE ============ */
+const stage=document.getElementById("stage"),hud=document.getElementById("hud");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fresh=team=>({team,done:0,a1:null,a2:null,grants:null,ch3:null,ch4:{desal:0,farm:0,pipes:0,consult:0},ch5:null,claim:null,why:""});
+let S=null;
+const KEY="dryseason-v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function setHud(ch){
+  hud.classList.add("on");CURCH=ch;const[m,p]=MONTHS[ch];BG=["office","dam","hotel","field","coast","rain"][ch];document.getElementById("badge").innerHTML=emblem(S.team,34);
+  document.getElementById("month").innerHTML=esc(m)+"<small>CHAPTER "+ch+" OF 5</small>";
+  let pct=p;if(ch===5&&S.done>=5)pct=[40,47,40,44][S.ch5];
+  document.getElementById("damwater").style.height=pct+"%";document.getElementById("dampct").textContent="DAM "+pct+"%";
+  drawMeters();
+}
+function meterHtml(m){return Object.entries(m).map(([k,v])=>`<div class="mt"><span>${k}</span><i><b style="width:${v}%"></b></i></div>`).join("")}
+function drawMeters(){const m=meters(S);document.getElementById("meters").innerHTML=m?meterHtml(m):'<div style="grid-column:1/-1;color:#2f6fb7">METERS WAKE UP AFTER YOUR FIRST DECISION</div>'}
+
+/* ============ SCREEN HELPERS ============ */
+let keyHandler=null,TT=null,HIST=[],CURCH=0,REPLAY=false;
+const prevBtn=document.getElementById("prev");
+function updBack(){prevBtn.disabled=HIST.length<2}
+function mark(fn){clearInterval(TT);if(REPLAY)REPLAY=false;else HIST.push({fn,ch:CURCH,bg:BG});updBack()}
+function resetHist(){HIST=[];REPLAY=false;updBack()}
+function goBack(){if(HIST.length<2)return;clearInterval(TT);HIST.pop();const e=HIST[HIST.length-1];
+  if(e.ch>0)setHud(e.ch);else{hud.classList.remove("on");CURCH=0}BG=e.bg;keyHandler=null;SFX.tick();REPLAY=true;e.fn()}
+prevBtn.onclick=goBack;
+document.addEventListener("keydown",e=>{if(keyHandler&&(e.key===" "||e.key==="Enter")&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();keyHandler()}});
+function card(small,big,then){mark(()=>card(small,big,then));keyHandler=null;SFX.card();stage.innerHTML=`<div class="card"><div class="pic"><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${SCENE[BG]()}</svg></div><small>${esc(small)}</small><h1>${esc(big)}</h1><button class="btn" id="go">CONTINUE</button></div>`;
+  const b=document.getElementById("go");b.onclick=then;b.focus()}
+function talk(lines,then,start){
+  let i=start||0,full=false,shownWho=null;
+  stage.innerHTML=`<div class="scene">${backdrop(BG)}<div id="whoA">${sprite("cat",150)}</div><div id="whoB"></div></div><div class="dlg" id="dlg" tabindex="0"><b id="dn"></b><div id="dt"></div><span class="next blink">&#9660;</span></div>`;
+  const dn=document.getElementById("dn"),dt=document.getElementById("dt"),B=document.getElementById("whoB"),A=document.getElementById("whoA");
+  function show(){
+    const j=i;mark(()=>talk(lines,then,j));const[who,text,fx]=lines[i];dn.textContent=NAME[who];full=false;dt.textContent="";
+    if(who!=="cat"&&who!==shownWho){B.innerHTML=`<div class="who in">${sprite(who,170)}</div>`;shownWho=who;SFX.knock()}
+    A.className=who==="cat"?"who":"";
+    if(fx&&SFX[fx])SFX[fx]();
+    let n=0;clearInterval(TT);TT=setInterval(()=>{n++;dt.textContent=text.slice(0,n);if(n%3===0)SFX.blip();if(n>=text.length){clearInterval(TT);full=true}},16);
+  }
+  function next(){if(!full){clearInterval(TT);dt.textContent=lines[i][1];full=true;return}i++;if(i>=lines.length){keyHandler=null;then()}else show()}
+  document.getElementById("dlg").onclick=next;keyHandler=next;show();
+}
+function paper(dateline,stories,quip,then){
+  mark(()=>paper(dateline,stories,quip,then));keyHandler=null;SFX.paper();
+  stage.innerHTML=`<div class="paper"><div class="key"></div><div class="mast">${islandIcon(58)}THE CYPRUS DRIP</div><div class="gr2">Η ΣΤΑΓΟΝΑ ΤΗΣ ΚΥΠΡΟΥ</div><div class="date"><span>${esc(dateline)}</span><span>ALL THE NEWS THAT LEAKS</span></div>
+   <h1>${esc(stories[0])}</h1>${stories.slice(1).map(s=>`<h2>${esc(s)}</h2>`).join("")}<div class="cat">HALLOUMI: ${esc(quip)}</div>
+   <div style="text-align:right;margin-top:10px"><button class="btn" id="go">CONTINUE</button></div></div>`;
+  const b=document.getElementById("go");b.onclick=then;b.focus();drawMeters();
+}
+function choose(head,hint,opts,then,two){
+  mark(()=>choose(head,hint,opts,then,two));keyHandler=null;
+  stage.innerHTML=`<div class="dec"><h3>${esc(head)}</h3><div class="hint">${esc(hint)}</div><div class="opts${two?" two":""}">${opts.map((o,i)=>`<button class="btn" data-i="${i}">${esc(o[0])}<small>${esc(o[1])}</small></button>`).join("")}</div></div>`;
+  stage.querySelectorAll("button").forEach(b=>b.onclick=()=>{SFX.ok();then(+b.dataset.i)});
+}
+
+/* ============ ALLOCATION UI ============ */
+function allocUI(round,start,then){
+  mark(()=>allocUI(round,start,then));keyHandler=null;const sup=CFG.supply[round],a={...((round===1?S.a1:S.a2)||start)};
+  stage.innerHTML=`<div class="dec"><h3>${round===1?"SPLIT THE WATER":"CUT AGAIN"}: ${sup} UNITS FOR A COUNTRY THAT NEEDS 200</h3>
+   <div class="hint">${round===1?"Drag each slider. Use every drop.":"The rain failed. Bring the total down to "+sup+"."}</div>
+   ${SECT.map(([k,n])=>`<div class="row"><span>${n}<small>NEEDS ${CFG.need[k]} UNITS</small></span><input type="range" min="0" max="${CFG.need[k]}" step="1" value="${a[k]}" data-k="${k}" aria-label="${n}"><span class="val" id="v${k}"></span></div>`).join("")}
+   <div class="left"><span>WATER LEFT: <span class="n" id="left"></span></span><button class="btn" id="go">CONFIRM</button></div></div>`;
+  const go=document.getElementById("go"),leftEl=document.getElementById("left");
+  function upd(){for(const[k]of SECT)document.getElementById("v"+k).textContent=a[k]+"/"+CFG.need[k]+"  "+Math.round(100*a[k]/CFG.need[k])+"%";
+    const l=sup-sum(a);leftEl.textContent=l<0?(-l)+" OVER":l;go.disabled=l!==0}
+  let last=0;
+  stage.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const k=inp.dataset.k;let v=+inp.value;const others=sum(a)-a[k];const cap=Math.max(a[k],sup-others);if(v>cap)v=cap;if(v>a[k]&&sup-sum(a)<=0)v=a[k];
+    a[k]=v;inp.value=v;const now=Date.now();if(now-last>50){SFX.tick();last=now}upd()});
+  go.onclick=()=>{SFX.ok();then(a)};upd();
+}
+
+/* ============ FLOW ============ */
+function titleScreen(){
+  resetHist();hud.classList.remove("on");
+  stage.innerHTML=`<div class="center title"><h1>DRY SEASON</h1><h2>CYPRUS 2026<span class="gr">ΚΥΠΡΟΣ</span></h2>
+   <div class="mapbox">${islandSvg()}</div>
+   <div style="margin:10px 0 6px;display:flex;justify-content:center;align-items:flex-end;gap:22px">${sprite("cat",64)}<button class="btn blink" id="go" style="text-align:center;margin-bottom:14px">PRESS START</button><svg class="spr" width="64" height="64" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${rects(ART.olive,0,0)}</svg></div><p>A WATER ETHICS GAME. FOUR MINISTERS. ONE DAM.</p></div>`;
+  const b=document.getElementById("go");const go=()=>{SFX.start();teamScreen()};b.onclick=go;keyHandler=go;b.focus();
+}
+function teamScreen(msg){
+  keyHandler=null;resetHist();hud.classList.remove("on");
+  stage.innerHTML=`<div class="center"><p>ENTER YOUR TEAM CODE</p><p style="font-size:9px;color:#2f6fb7;margin:6px 0 16px">YOUR PRESENTER WILL TELL YOU WHICH MINISTER YOU ARE</p>
+   <input class="codein" id="code" maxlength="10" autocomplete="off" spellcheck="false" aria-label="Team code">
+   <div style="margin-top:16px"><button class="btn" id="go">ENTER</button></div><div class="err" id="err">${esc(msg||"")}</div></div>`;
+  const inp=document.getElementById("code"),go=()=>{enter(inp.value.trim().toUpperCase())};
+  document.getElementById("go").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};inp.focus();
+}
+function enter(code){
+  if(code==="BOARD"){openBoard();return}
+  const t=TEAMS.indexOf(code);
+  if(t<0){SFX.no();teamScreen("NO SUCH MINISTER. CHECK THE CODE.");return}
+  const old=load();
+  if(old&&old.team===t&&old.done>0){
+    S=old;hud.classList.remove("on");
+    stage.innerHTML=`<div class="center"><p>WELCOME BACK, MINISTER ${TEAMS[t]}.</p><p style="margin:10px 0 18px;font-size:9px;color:#2f6fb7">A GAME IS ALREADY IN PROGRESS ON THIS LAPTOP.</p>
+     <div class="opts two" style="width:520px;max-width:100%;margin:auto"><button class="btn" id="c">CONTINUE<small>From where you stopped</small></button><button class="btn" id="n">START OVER<small>Erases your choices</small></button></div></div>`;
+    document.getElementById("c").onclick=()=>{SFX.ok();resume()};
+    document.getElementById("n").onclick=()=>{SFX.ok();S=fresh(t);save();briefing()};return}
+  S=fresh(t);save();SFX.happy();hud.classList.remove("on");keyHandler=null;
+  stage.innerHTML=`<div class="card">${emblem(t,120)}<small style="display:block;margin-top:14px">THE ANCIENT CITY-KINGDOM OF ${TEAMS[t]} SENDS ITS MINISTER</small><h1>MINISTER ${TEAMS[t]}</h1><button class="btn" id="go">TAKE OFFICE</button></div>`;
+  stage.querySelector("svg").style.margin="0 auto";const b=document.getElementById("go");b.onclick=()=>{SFX.ok();briefing()};b.focus();
+}
+function resume(){resetHist();if(S.done>=6)results();else[ch1,ch2,ch3,ch4,ch5,verdict][S.done]()}
+function briefing(){
+  resetHist();CURCH=0;hud.classList.remove("on");BG="office";
+  talk([["cat","Welcome, Minister "+TEAMS[S.team][0]+TEAMS[S.team].slice(1).toLowerCase()+". I am Halloumi, the ministry cat. I run this place. You sign things."],
+        ["cat","It is 2026 and Cyprus is in a drought. The dams are almost empty. Everyone wants water and there is not enough."],
+        ["cat","You get five chapters. In each one, somebody knocks on your door. You decide who gets water and who does not."],
+        ["cat","There is no right answer. There is, however, a newspaper. It will have opinions."],
+        ["cat","Watch six meters: DRINK, FARMS, TOURISM, NATURE, BUDGET and TRUST. Discuss with your table before every choice. Ready?"]],ch1);
+}
+function ch1(){
+  setHud(1);
+  card("CHAPTER 1 . JANUARY","THE EMPTY DAM",()=>talk([
+    ["cat","January. The dams are at 12 percent."],
+    ["cat","Four groups need 200 units of water between them. Homes need 40. Hotels 10. Farms 140. Animals and industry 10."],
+    ["cat","You have 150. Somebody goes short. Choose who."]],
+    ()=>allocUI(1,{H:0,T:0,F:0,L:0},a=>{S.a1=a;S.done=1;save();const n=allocNews(a,1);
+      paper("JANUARY 2026",[n.h,n.s],"That went well. Mostly. For some.",ch2)})));
+}
+function ch2(){
+  setHud(2);
+  card("CHAPTER 2 . FEBRUARY","THE PHONE WON'T STOP",()=>talk([
+    ["cat","February. The rain failed again. The lowest inflow into the dams since 1901.","sad"],
+    ["cat","You now have 130 units, not 150. You must cut 20 more."],
+    ["hotel","Minister! I am fully booked from May. If the pools go dry, so do the bookings. And the jobs. Do not touch the hotels."],
+    ["cat","She has a point. She also has a pool. Your call."]],
+    ()=>allocUI(2,S.a1,a=>{S.a2=a;S.done=1;save();talk([
+      ["hotel","One more thing. Thirteen hotels want a grant to build their own small desalination units. Three million euros in total."],
+      ["cat","The farmers have asked for the same help. Nobody has offered it to them yet."]],
+      ()=>choose("THE HOTEL GRANTS","Thirteen hotels ask for 3 million euros to make their own water from the sea.",
+        [["APPROVE THE GRANTS","Hotels become independent. Public money goes to hotels."],["REFUSE","Hotels stay on the public supply. Money stays in the budget."]],
+        g=>{S.grants=g===0?1:0;S.done=2;save();const n=allocNews(S.a2,2);(S.grants?SFX.happy:SFX.sad)();
+          paper("FEBRUARY 2026",[n.h,grantNews(S.grants),n.s],S.grants?"The hotel manager left smiling. Count your pens.":"The hotel manager left. The door may need repairs.",ch3)},true))})));
+}
+function ch3(){
+  setHud(3);const F=S.a2.F;
+  card("CHAPTER 3 . APRIL","SEEDS OR NO SEEDS",()=>talk([
+    ["farmer","Minister. Andreas. Potatoes. I must plant this week or not at all."],
+    ["farmer","You gave the farms "+F+" units. My neighbours' olive and citrus trees need 70. Seasonal crops like my potatoes need 70 too."],
+    ["cat","Fine print. Below half their water, potatoes are not worth planting and the water is wasted. Below a third, trees die. Trees take decades to regrow."]],
+    ()=>choose("WHO GETS THE FARM WATER? YOU HAVE "+F+" UNITS","Trees need 70. Seasonal crops need 70.",
+      [["TREES FIRST. TELL ANDREAS NOT TO PLANT.","Trees get water first. Seasonal crops get what is left."],
+       ["SHARE IT EVENLY","Trees and seasonal crops each get half."],
+       ["POTATOES FIRST","Seasonal crops get water first. Trees get what is left."],
+       ["TAKE 10 UNITS FROM HOMES FOR THE FARMS","Farms get 10 more, shared evenly. Households pay for it."]],
+      i=>{S.ch3=i;S.done=3;save();const f=farmSplit(S),n=ch3News(S);(f.plantOk?SFX.happy:SFX.sad)();
+        talk([["farmer",f.plantOk?"We plant! I will name a potato after you, Minister.":"So I sit at home this year. I will remember this at the next election.",null]],
+          ()=>paper("APRIL 2026",[n.h,n.s],f.treeOk?"He took it well. For a man holding a pitchfork.":"The trees. Minister. The TREES.",ch4))})));
+}
+function ch4(){
+  setHud(4);
+  card("CHAPTER 4 . MAY","THE BIG MACHINE",()=>talk([
+    ["cat","Budget day. You have "+(CFG.budget-spent(S))+" million euros and three visitors. Brace."],
+    ["mayor","I am the mayor of a small village on the coast. You plan a desalination plant on our beach. Nobody asked us. Ask us first!"],
+    ["turtle","I live in the seagrass next to that beach. Your plant pours out brine. Very salty. I am a turtle, not a pickle."],
+    ["pipe","Psst. Minister. Down here. I leak. We pipes lose 40 percent of the water before it reaches a tap. Fix me. Nobody will clap, but it works."],
+    ["cat","Pick what to fund. You cannot afford everything."]],money));
+}
+function money(){
+  mark(money);keyHandler=null;const c={...S.ch4},base=CFG.budget-(S.grants?CFG.cost.grants:0);
+  const items=[["desal","BUY DESALINATED WATER FOR THE TOWNS","Secures drinking water. Much CO2 and brine.",CFG.cost.desal],
+    ["farm","BUILD A DESALINATION UNIT FOR FARMERS","More farm water. Some brine.",CFG.cost.farm],
+    ["pipes","FIX THE LEAKING PIPES","Saves water for good. Slow. Invisible.",CFG.cost.pipes],
+    ["consult","ASK THE VILLAGE FIRST","Free. The plant arrives late. Only if you build one.",0]];
+  function draw(){
+    const used=(c.desal?CFG.cost.desal:0)+(c.farm?CFG.cost.farm:0)+(c.pipes?CFG.cost.pipes:0),left=base-used;
+    if(!c.desal&&!c.farm)c.consult=0;
+    stage.innerHTML=`<div class="dec"><h3>SPEND THE BUDGET</h3><div class="hint">Tick what you fund. Untick to change your mind.</div>
+     ${items.map(([k,n,d,p])=>{const off=(k==="consult"&&!c.desal&&!c.farm)||(!c[k]&&p>left);return`<div class="chk${c[k]?" on":""}${off?" off":""}" data-k="${k}" data-off="${off?1:0}" role="checkbox" aria-checked="${c[k]?"true":"false"}" tabindex="0"><span class="box">${c[k]?"X":""}</span><span>${n}<small>${d}</small></span><span>${p?p+"M":"FREE"}</span></div>`}).join("")}
+     <div class="left"><span>MONEY LEFT: <span class="n">${left}M</span></span><button class="btn" id="go">CONFIRM</button></div></div>`;
+    stage.querySelectorAll(".chk").forEach(el=>{const f=()=>{if(el.dataset.off==="1"){SFX.no();return}const k=el.dataset.k;c[k]=c[k]?0:1;SFX.tick();draw()};el.onclick=f;el.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();f()}}});
+    document.getElementById("go").onclick=()=>{S.ch4=c;S.done=4;save();SFX.ok();const n=ch4News(S);
+      paper("MAY 2026",[n.h,n.s],c.pipes?"The pipe is crying. Happy tears. Probably.":(c.desal||c.farm)?"The turtle has left a one-star review.":"A bold strategy: do nothing, expensively cheap.",ch5)};
+  }
+  draw();
+}
+function ch5(){
+  setHud(5);
+  card("CHAPTER 5 . JUNE","PLOT TWIST: IT RAINED",()=>talk([
+    ["cat","June. Plot twist. It rained. A lot. The dams are at 47 percent.","rain"],
+    ["farmer","Minister! Andreas again. You saw the rain. So did my potatoes. The farmers want their water back."],
+    ["cat","You have "+CFG.rain+" spare units. Careful. Next year may be dry again."]],
+    ()=>choose("WHAT DO YOU DO WITH "+CFG.rain+" SPARE UNITS?","The pressure is off. Who do you repay first?",
+      [["GIVE IT TO THE FARMERS","They took the biggest cut."],["SAVE IT ALL FOR NEXT YEAR","A full dam is a safe dam."],
+       ["LIFT THE LIMITS ON HOMES AND HOTELS","Summer is coming."],["A LITTLE FOR FARMERS, SAVE THE REST","Some relief now, some safety later."]],
+      i=>{S.ch5=i;S.done=5;save();setHud(5);const n=ch5News(S);
+        paper("JUNE 2026",[n.h,n.s],"And that was your year. The press has one last question.",verdict)})));
+}
+function verdict(){
+  keyHandler=null;setHud(5);BG="theatre";
+  talk([["cat","The year is over. The journalists want one answer: what was your rule for sharing water?"]],function rule(){mark(rule);
+    stage.innerHTML=`<div class="dec"><h3>WHAT WAS YOUR RULE?</h3><div class="hint">Pick the one closest to how you decided.</div>
+     <div class="opts">${[["NEED FIRST","Water goes first to what people need to live."],["MOST VALUE PER DROP","Water goes where it earns the most for the country."],["EQUAL SHARES","Everyone takes the same cut."]].map((o,i)=>`<button class="btn" data-i="${i}">${o[0]}<small>${o[1]}</small></button>`).join("")}</div>
+     <div class="hint" style="margin-top:14px">DEFEND YOUR YEAR IN ONE SENTENCE. YOU WILL READ IT OUT.</div>
+     <textarea id="why" rows="2" maxlength="160" aria-label="One sentence"></textarea>
+     <div class="left"><span id="pick">NO RULE PICKED YET</span><button class="btn" id="go" disabled>FINISH</button></div></div>`;
+    const go=document.getElementById("go");let pick=null;
+    stage.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{pick=+b.dataset.i;SFX.tick();stage.querySelectorAll(".opts button").forEach(x=>x.classList.toggle("sel",x===b));document.getElementById("pick").textContent="YOUR RULE: "+PRIN[pick];go.disabled=false});
+    go.onclick=()=>{S.claim=pick;S.why=document.getElementById("why").value.trim();S.done=6;save();results()};
+  });
+}
+function results(){
+  mark(results);keyHandler=null;setHud(5);SFX.fanfare();
+  const m=meters(S),sh=shown(S),code=encode(S);
+  stage.innerHTML=`<div class="res"><div style="display:flex;gap:14px;align-items:center">${emblem(S.team,56)}<div><p style="font-size:9px;color:#2f6fb7">MINISTER ${TEAMS[S.team]}, HISTORY WILL REMEMBER YOU AS</p><h1>${esc(title(S))}</h1></div></div>
+   <div class="grid">${meterHtml(m)}</div>
+   <p>YOU SAID: ${PRIN[S.claim]}</p><p>YOUR WATER SPLIT LOOKS LIKE: ${PRIN[sh]}${sh===S.claim?"":" (!)"}</p>
+   <p class="why" id="why"></p>
+   <p style="margin-top:8px">YOUR RESULT CODE. READ IT OUT WHEN ASKED:</p><div class="code">${code}</div>
+   <p style="font-size:9px;color:#2f6fb7">KEEP THIS SCREEN OPEN. DO NOT CLOSE THE LAPTOP.</p></div>`;
+  document.getElementById("why").textContent=S.why?"“"+S.why+"”":"";
+}
+
+/* ============ THE BOARD ============ */
+const board=document.getElementById("board");
+let B={codes:[],view:0,reveal:{}};
+try{const b=JSON.parse(localStorage.getItem("dryseason-board")||"null");if(b&&Array.isArray(b.codes))B.codes=b.codes}catch(e){}
+function saveB(){try{localStorage.setItem("dryseason-board",JSON.stringify({codes:B.codes}))}catch(e){}}
+const VIEWS=["1 JANUARY","2 FEBRUARY","3 APRIL","4 MAY","5 JUNE","VERDICT"];
+const REAL=[
+ ["Cyprus cut farm water by about a third: 22.2 million m3 for 2026, down from 33 million. Households were asked to use 10% less. Hotels and industry were not cut.",
+  "Stated reason: manage demand early and carefully without disrupting business. Hotels were asked to save water instead.","Sources: Politis (irrigation allocation), Limassol Chamber of Commerce, 5 Feb 2026"],
+ ["In February the Water Development Department said there were no plans to cut hotels or industry. It added that in extreme drought, limits on use might have to be considered. A 3 million euro grant scheme for small desalination units drew 13 applications. 7 were approved, all hotels.",
+  "In the game: the extra cut falls on farms, and the grants are approved.","Sources: Limassol Chamber of Commerce, 5 Feb 2026. Politis (hotel units)"],
+ ["April: no water for seasonal crops in the two main irrigation areas (Southern Conveyor and Paphos). Tree crops and greenhouses there got 10% and 26%. Livestock and industry were covered in full. The 10% household cut was dropped.",
+  "Stated reason: a cautious approach because future inflows were uncertain. Tree crops and greenhouses come first. Seasonal crops only where the water balance allows. Farm groups opposed it.","Source: Politis, 30 April 2026"],
+ ["140 of the 196 million euros for water in 2026 went to buying desalinated water. Twelve units were planned by summer. In Mazotos, residents said the plant was pushed through without consulting them. 8 million euros was approved for fixing the network, which loses about 40%.",
+  "Stated reason: demand keeps rising, and the only sources are rain or the sea.","Source: Cyprus Mail, 1 Feb 2026"],
+ ["By June the dams were at 47% and farmers asked for more. The government held back until September, then released an extra 3.5 million m3: 2 million for autumn seasonal crops such as potatoes, 1 million for trees, 0.5 million for Paphos.",
+  "Stated reason: there was a limited margin to help farmers, but the scarcity was not over and water security would not be put at risk.","Sources: Cyprus Mail, 23 June and 16 Sept 2026"]
+];
+function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";drawBoard()}
+function teamsB(){const out=[];for(const c of B.codes){const s=decode(c);if(s)out.push(s)}out.sort((x,y)=>x.team-y.team);return out}
+function bars(a){const r=ratios(a);return SECT.map(([k])=>`<div class="sb"><span>${SHORT[k]}</span><i><b style="width:${Math.round(r[k]*100)}%"></b></i><span>${Math.round(r[k]*100)}%</span></div>`).join("")}
+function yes(v,t){return`<span class="tag${v?"":" no"}">${v?"YES":"NO"}</span> ${t}`}
+function colBody(s,v){
+  if(v===0){const n=allocNews(s.a1,1);return bars(s.a1)+(s.team<0?"":`<div class="hl">"${esc(n.h)}"</div>`)}
+  if(v===1){const n=allocNews(s.a2,2);return bars(s.a2)+`<div class="m">${yes(s.grants,"HOTEL GRANTS")}</div>`+(s.team<0?"":`<div class="hl">"${esc(n.h)}"</div>`)}
+  if(v===2){const f=farmSplit(s),n=ch3News(s);return`<div class="big">${CH3[s.ch3]}</div><div class="sb" style="margin-top:10px"><span>TREES</span><i><b style="width:${Math.round(f.tp*100)}%"></b></i><span>${Math.round(f.tp*100)}%</span></div><div class="sb"><span>SEASONAL</span><i><b style="width:${Math.round(f.sp*100)}%"></b></i><span>${Math.round(f.sp*100)}%</span></div>
+    <div class="m">${f.plantOk?"POTATOES PLANTED":"NO PLANTING THIS YEAR"}${f.treeOk?"":" . ORCHARDS LOST"}</div>`+(s.team<0?"":`<div class="hl">"${esc(n.h)}"</div>`)}
+  if(v===3){const c=s.ch4,n=ch4News(s);return`<div class="m" style="line-height:2.4">${yes(c.desal,"DESAL WATER 140M")}<br>${yes(c.farm,"FARM UNIT 50M")}<br>${yes(c.pipes,"PIPES 60M")}<br>${yes(c.consult,"ASKED VILLAGE")}</div><div class="m">MONEY LEFT: ${CFG.budget-spent(s)}M</div>`+(s.team<0?"":`<div class="hl">"${esc(n.h)}"</div>`)}
+  if(v===4){const n=ch5News(s);return`<div class="big">${CH5[s.ch5]}</div>`+(s.team<0?"":`<div class="hl">"${esc(n.h)}"</div>`)}
+  const m=meters(s),sh=shown(s);
+  return(s.team<0?"":`<div class="big">${esc(title(s))}</div>`)+Object.entries(m).map(([k,x])=>`<div class="sb"><span>${k}</span><i><b style="width:${x}%"></b></i><span>${x}</span></div>`).join("")+
+    (s.team<0?`<div class="m">SPLIT LOOKS LIKE:<br><span class="tag">${PRIN[sh]}</span></div>`:`<div class="m">SAID: <span class="tag no">${PRIN[s.claim]}</span></div><div class="m">SPLIT LOOKS LIKE: <span class="tag${sh===s.claim?"":" no"}">${PRIN[sh]}</span>${sh===s.claim?"":" (!)"}</div>`);
+}
+function drawBoard(msg){
+  const T=teamsB(),v=B.view,rev=!!B.reveal[v];
+  let cols=T.map(s=>{const mt=match(s);return`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3>${colBody(s,v)}${rev?`<div class="m">CYPRUS MATCH${v<5?"":" OVERALL"}: <span class="tag">${v<5?(v===1?Math.round((mt.parts[1]+mt.parts[2])/2):mt.parts[v===0?0:v+1]):mt.total}%</span></div>`:""}</div>`}).join("");
+  if(rev)cols+=`<div class="col cy"><h3>${islandIcon(54,INV)}<span>WHAT CYPRUS DID</span></h3>${colBody(CYPRUS,v)}</div>`;
+  let why="";
+  if(rev&&v<5)why=`<div class="why2">${esc(REAL[v][0])}<br>${esc(REAL[v][1])}<br><small>${esc(REAL[v][2])}. Bars and unit figures are the game's translation of these decisions.</small></div>`;
+  if(rev&&v===5&&T.length){const best=[...T].sort((x,y)=>match(y).total-match(x).total)[0];
+    why=`<div class="why2">CLOSEST TO THE REAL MINISTER: MINISTER ${TEAMS[best.team]}, ${match(best).total}% MATCH.<br>Closest does not mean right. Was the real minister fair?<br><small>The meters and the principle for Cyprus are the game's own reading of the real choices.</small></div>`}
+  board.innerHTML=`<h1>${islandIcon(96,INV)}DRY SEASON: THE BOARD</h1>
+   <div class="bar"><input id="bc" maxlength="12" placeholder="RESULT CODE" autocomplete="off" spellcheck="false" aria-label="Result code"><button class="b" id="add">ADD</button>
+    ${T.map(s=>`<span class="chip">${TEAMS[s.team]}<button data-t="${s.team}" aria-label="Remove ${TEAMS[s.team]}">X</button></span>`).join("")}
+    ${T.length?"":'<button class="b ghost" id="demo">LOAD DEMO DATA</button>'}<button class="b ghost" id="back">BACK TO GAME</button></div>
+   <div class="msg">${esc(msg||(T.length?"":"TYPE EACH TEAM'S RESULT CODE AND PRESS ADD."))}</div>
+   <div class="bar">${VIEWS.map((n,i)=>`<button class="b${i===v?" sel":""}" data-v="${i}">${n}</button>`).join("")}<button class="b" id="rev" style="margin-left:auto">${rev?"HIDE CYPRUS":"REVEAL CYPRUS"}</button></div>
+   <div class="cols">${cols||'<div class="col"><h3>NO MINISTERS YET</h3></div>'}</div>${why}`;
+  const inp=document.getElementById("bc"),add=()=>{const s=decode(inp.value);if(!s){SFX.no();drawBoard("THAT CODE DOES NOT CHECK OUT. READ IT AGAIN.");return}
+    B.codes=B.codes.filter(c=>{const o=decode(c);return o&&o.team!==s.team});B.codes.push(encode(s));saveB();SFX.ok();drawBoard("MINISTER "+TEAMS[s.team]+" ADDED.")};
+  document.getElementById("add").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter")add()};
+  board.querySelectorAll(".chip button").forEach(b=>b.onclick=()=>{B.codes=B.codes.filter(c=>decode(c).team!==+b.dataset.t);saveB();drawBoard()});
+  board.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{B.view=+b.dataset.v;SFX.tick();drawBoard()});
+  document.getElementById("rev").onclick=()=>{B.reveal[v]=!rev;if(!rev)SFX.fanfare();drawBoard()};
+  document.getElementById("back").onclick=()=>{board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()};
+  const d=document.getElementById("demo");if(d)d.onclick=()=>{B.codes=DEMO.map(encode);saveB();drawBoard("DEMO DATA LOADED. REMOVE IT BEFORE CLASS.")};
+}
+const DEMO=[
+ {team:0,a1:{H:40,T:4,F:96,L:10},a2:{H:40,T:2,F:78,L:10},grants:0,ch3:1,ch4:{desal:0,farm:1,pipes:1,consult:1},ch5:0,claim:0},
+ {team:1,a1:{H:36,T:10,F:94,L:10},a2:{H:34,T:10,F:76,L:10},grants:1,ch3:0,ch4:{desal:1,farm:0,pipes:0,consult:0},ch5:3,claim:0},
+ {team:2,a1:{H:30,T:8,F:104,L:8},a2:{H:26,T:7,F:90,L:7},grants:0,ch3:3,ch4:{desal:0,farm:0,pipes:1,consult:0},ch5:1,claim:2},
+ {team:3,a1:{H:40,T:10,F:90,L:10},a2:{H:40,T:10,F:70,L:10},grants:1,ch3:2,ch4:{desal:1,farm:1,pipes:0,consult:0},ch5:2,claim:1}];
+
+/* ============ BOOT ============ */
+(function(){const h=(location.hash||"").replace("#","").toUpperCase();if(h==="BOARD"){openBoard();return}titleScreen()})();
+</script>
+</body>
+</html>
