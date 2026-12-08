@@ -24,3 +24,12 @@ create view public.latest_runs with (security_invoker = true) as
   from public.events
   order by session, team, id desc;
 grant select on public.latest_runs to anon;
+
+-- Board password. Replace CHANGE-ME with your own password (letters and digits only),
+-- then run. After this, only the board with that password can read the runs.
+-- Do not commit your real password to this file.
+-- drop policy "anyone can read runs" on public.events;
+-- create policy "board password reads runs" on public.events
+--   for select to anon using (
+--     coalesce(current_setting('request.headers', true)::json ->> 'x-board-key', '') = 'CHANGE-ME'
+--   );

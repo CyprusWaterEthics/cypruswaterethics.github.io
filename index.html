@@ -689,7 +689,7 @@ function fromEvent(e){
   const has=[!!s.a1,!!s.a2&&s.grants!==null,s.ch3!==null,true,s.ch5!==null,s.claim!==null];let ok=0;while(ok<6&&has[ok])ok++;
   s.done=Math.min(num(e.done,0,6)||0,ok);return s}
 async function poll(){
-  try{const r=await fetch(NET.url+"/rest/v1/events?select=id,team,done,state&session=eq."+encodeURIComponent(SESSION)+"&id=gt."+lastId+"&order=id.asc&limit=1000",{headers:hdr(),cache:"no-store"});
+  try{const r=await fetch(NET.url+"/rest/v1/events?select=id,team,done,state&session=eq."+encodeURIComponent(SESSION)+"&id=gt."+lastId+"&order=id.asc&limit=1000",{headers:{...hdr(),"x-board-key":BKEY},cache:"no-store"});
     if(!r.ok)throw 0;const rows=await r.json();let ch=netState!=="LIVE";netState="LIVE";
     for(const e of rows){lastId=Math.max(lastId,+e.id||0);const s=fromEvent(e);if(s){LIVE[s.team]=s;ch=true}}
     if(ch&&board.classList.contains("on"))drawBoard()}
@@ -717,7 +717,23 @@ const REAL=[
  ["By June the dams were at 47% and farmers asked for more. The government held back until September, then released an extra 3.5 million m3: 2 million for autumn seasonal crops such as potatoes, 1 million for trees, 0.5 million for Paphos.",
   "Stated reason: there was a limited margin to help farmers, but the scarcity was not over and water security would not be put at risk.","Sources: Cyprus Mail, 23 June and 16 Sept 2026"]
 ];
-function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";drawBoard();startLive()}
+let BKEY="";try{BKEY=localStorage.getItem("dryseason-boardkey")||""}catch(e){}
+function setKey(k){BKEY=k;try{k?localStorage.setItem("dryseason-boardkey",k):localStorage.removeItem("dryseason-boardkey")}catch(e){}}
+async function checkKey(k){const r=await fetch(NET.url+"/rest/v1/events?select=id&session=eq.SETUP-CHECK&limit=1",{headers:{...hdr(),"x-board-key":k},cache:"no-store"});if(!r.ok)throw 0;return(await r.json()).length>0}
+function showBoard(){drawBoard();startLive()}
+function closeBoard(){stopLive();board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()}
+function lockScreen(msg){
+  board.innerHTML=`<h1>${islandIcon(96,INV)}DRY SEASON: THE BOARD</h1><h2>PRESENTER ONLY</h2>
+   <div class="bar"><input id="bk" type="password" placeholder="BOARD PASSWORD" autocomplete="off" aria-label="Board password" style="text-transform:none;letter-spacing:1px"><button class="b" id="un">UNLOCK</button><button class="b ghost" id="back">BACK TO GAME</button></div>
+   <div class="msg">${esc(msg||"")}</div>`;
+  const inp=document.getElementById("bk"),go=()=>{const k=inp.value.trim();if(!k)return;
+    checkKey(k).then(ok=>{if(ok){setKey(k);SFX.ok();showBoard()}else{SFX.no();lockScreen("WRONG PASSWORD.")}},()=>lockScreen("NO CONNECTION. CANNOT CHECK THE PASSWORD."))};
+  document.getElementById("un").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};document.getElementById("back").onclick=closeBoard;inp.focus()}
+function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";keyHandler=null;
+  if(!NETON()){showBoard();return}
+  if(!BKEY){lockScreen();return}
+  board.innerHTML="<h1>CHECKING...</h1>";
+  checkKey(BKEY).then(ok=>{if(ok)showBoard();else{setKey("");lockScreen()}},()=>showBoard())}
 function teamsB(){const out={};for(const t in LIVE)out[t]=LIVE[t];
   for(const c of B.codes){const s=decode(c);if(s){s.done=6;s.manual=true;out[s.team]=s}}
   return Object.values(out).sort((x,y)=>x.team-y.team)}
@@ -786,7 +802,7 @@ function drawBoard(msg){
   board.querySelectorAll(".chip button").forEach(b=>b.onclick=()=>{B.codes=B.codes.filter(c=>decode(c).team!==+b.dataset.t);saveB();drawBoard()});
   board.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{B.view=+b.dataset.v;SFX.tick();drawBoard()});
   document.getElementById("rev").onclick=()=>{B.reveal[v]=!rev;if(!rev)SFX.fanfare();drawBoard()};
-  document.getElementById("back").onclick=()=>{stopLive();board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()};
+  document.getElementById("back").onclick=closeBoard;
   const d=document.getElementById("demo");if(d)d.onclick=()=>{B.codes=DEMO.map(encode);saveB();drawBoard("DEMO DATA LOADED. REMOVE IT BEFORE CLASS.")};
 }
 const DEMO=[
