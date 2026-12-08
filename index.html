@@ -172,6 +172,12 @@ textarea:focus{background:var(--c2)}
 .why2 small{color:var(--c2);font-size:9px}
 .tag{display:inline-block;background:var(--c3);color:var(--c0);padding:1px 6px;font-size:10px}
 .tag.no{background:none;color:var(--c2);border:2px solid var(--c2)}
+.col.tot{border-color:var(--foam)}
+.col.tot h3{color:var(--foam)}
+.sts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.st{border:2px solid var(--c3);padding:4px 8px;font-size:10px}
+.st.off{border-color:var(--c1);color:var(--c1)}
+.net{font-size:10px;color:var(--c2);margin-top:6px}
 </style>
 <div id="board"></div>
 
@@ -439,10 +445,11 @@ function backdrop(k){if(!SCENE[k])return"";let rain="";if(k==="rain")for(let i=0
 /* ============ STATE ============ */
 const stage=document.getElementById("stage"),hud=document.getElementById("hud");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fresh=team=>({team,done:0,a1:null,a2:null,grants:null,ch3:null,ch4:{desal:0,farm:0,pipes:0,consult:0},ch5:null,claim:null,why:""});
+const newId=()=>{try{return crypto.randomUUID()}catch(e){return"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,12)}};
+const fresh=team=>({team,rid:newId(),done:0,a1:null,a2:null,grants:null,ch3:null,ch4:{desal:0,farm:0,pipes:0,consult:0},ch5:null,claim:null,why:""});
 let S=null;
 const KEY="dryseason-v1";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}track()}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
 function setHud(ch){
   hud.classList.add("on");CURCH=ch;const[m,p]=MONTHS[ch];BG=["office","dam","hotel","field","coast","rain"][ch];document.getElementById("badge").innerHTML=emblem(S.team,34);
@@ -531,7 +538,7 @@ function enter(code){
   if(t<0){SFX.no();teamScreen("NO SUCH MINISTER. CHECK THE CODE.");return}
   const old=load();
   if(old&&old.team===t&&old.done>0){
-    S=old;hud.classList.remove("on");
+    S=old;if(!S.rid)S.rid=newId();hud.classList.remove("on");
     stage.innerHTML=`<div class="center"><p>WELCOME BACK, MINISTER ${TEAMS[t]}.</p><p style="margin:10px 0 18px;font-size:9px;color:#2f6fb7">A GAME IS ALREADY IN PROGRESS ON THIS LAPTOP.</p>
      <div class="opts two" style="width:520px;max-width:100%;margin:auto"><button class="btn" id="c">CONTINUE<small>From where you stopped</small></button><button class="btn" id="n">START OVER<small>Erases your choices</small></button></div></div>`;
     document.getElementById("c").onclick=()=>{SFX.ok();resume()};
@@ -652,6 +659,46 @@ function results(){
   document.getElementById("why").textContent=S.why?"“"+S.why+"”":"";
 }
 
+/* ============ LIVE TRACKING ============ */
+const NET={url:"https://ioqrnglzrzfjovlqrbql.supabase.co",key:"sb_publishable_kC-FQH3jztx4yTCbtjR4hw_iqRzvxwr"};   // database address and public key. Empty = tracking off.
+const SESSION=(()=>{let s="";try{s=new URLSearchParams(location.search).get("s")||""}catch(e){}
+  s=s.toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,30);if(s)return s;
+  const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())})();
+const NETON=()=>!!(NET.url&&NET.key);
+const hdr=()=>({apikey:NET.key,Authorization:"Bearer "+NET.key,"Content-Type":"application/json",Prefer:"return=minimal"});
+let Q=[];try{const q=JSON.parse(localStorage.getItem("dryseason-queue")||"[]");if(Array.isArray(q))Q=q}catch(e){}
+function saveQ(){try{localStorage.setItem("dryseason-queue",JSON.stringify(Q))}catch(e){}}
+let flushing=false,flushTimer=null;
+function track(){if(!NETON()||!S||!(S.team>=0))return;if(!S.rid)S.rid=newId();
+  Q.push({session:SESSION,run_id:S.rid,team:S.team,done:S.done,state:{a1:S.a1,a2:S.a2,grants:S.grants,ch3:S.ch3,ch4:S.ch4,ch5:S.ch5,claim:S.claim,why:S.why}});
+  if(Q.length>80)Q=Q.slice(-80);saveQ();flush()}
+async function flush(){if(flushing||!NETON()||!Q.length)return;flushing=true;clearTimeout(flushTimer);
+  try{while(Q.length){const n=Q.length,r=await fetch(NET.url+"/rest/v1/events",{method:"POST",headers:hdr(),body:JSON.stringify(Q.slice(0,n)),keepalive:true});
+      if(!r.ok&&![400,409,422].includes(r.status))throw 0;Q=Q.slice(n);saveQ()}}
+  catch(e){flushTimer=setTimeout(flush,4000)}
+  flushing=false}
+window.addEventListener("online",flush);
+let LIVE={},lastId=0,pollTimer=null,netState="CONNECTING";
+function num(v,lo,hi){if(v===null||v===undefined||v==="")return null;v=Math.round(Number(v));return Number.isFinite(v)&&v>=lo&&v<=hi?v:null}
+function alloc(a,sup){if(!a||typeof a!=="object")return null;const o={};for(const k of["H","T","F","L"]){o[k]=num(a[k],0,CFG.need[k]);if(o[k]===null)return null}return sum(o)===sup?o:null}
+function fromEvent(e){
+  const st=e&&e.state,team=num(e&&e.team,0,3);if(team===null||!st||typeof st!=="object")return null;
+  const c=st.ch4&&typeof st.ch4==="object"?st.ch4:{};
+  const s={team,done:0,a1:alloc(st.a1,CFG.supply[1]),a2:alloc(st.a2,CFG.supply[2]),grants:st.grants==null?null:(st.grants?1:0),ch3:num(st.ch3,0,3),
+    ch4:{desal:c.desal?1:0,farm:c.farm?1:0,pipes:c.pipes?1:0,consult:c.consult?1:0},ch5:num(st.ch5,0,3),claim:num(st.claim,0,2),why:typeof st.why==="string"?st.why.slice(0,160):""};
+  const has=[!!s.a1,!!s.a2&&s.grants!==null,s.ch3!==null,true,s.ch5!==null,s.claim!==null];let ok=0;while(ok<6&&has[ok])ok++;
+  s.done=Math.min(num(e.done,0,6)||0,ok);return s}
+async function poll(){
+  try{const r=await fetch(NET.url+"/rest/v1/events?select=id,team,done,state&session=eq."+encodeURIComponent(SESSION)+"&id=gt."+lastId+"&order=id.asc&limit=1000",{headers:hdr(),cache:"no-store"});
+    if(!r.ok)throw 0;const rows=await r.json();let ch=netState!=="LIVE";netState="LIVE";
+    for(const e of rows){lastId=Math.max(lastId,+e.id||0);const s=fromEvent(e);if(s){LIVE[s.team]=s;ch=true}}
+    if(ch&&board.classList.contains("on"))drawBoard()}
+  catch(e){if(netState!=="RETRYING"){netState="RETRYING";if(board.classList.contains("on"))drawBoard()}}
+  pollTimer=setTimeout(poll,3000)}
+function startLive(){clearTimeout(pollTimer);if(NETON())poll()}
+function stopLive(){clearTimeout(pollTimer)}
+flush();
+
 /* ============ THE BOARD ============ */
 const board=document.getElementById("board");
 let B={codes:[],view:0,reveal:{}};
@@ -670,8 +717,33 @@ const REAL=[
  ["By June the dams were at 47% and farmers asked for more. The government held back until September, then released an extra 3.5 million m3: 2 million for autumn seasonal crops such as potatoes, 1 million for trees, 0.5 million for Paphos.",
   "Stated reason: there was a limited margin to help farmers, but the scarcity was not over and water security would not be put at risk.","Sources: Cyprus Mail, 23 June and 16 Sept 2026"]
 ];
-function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";drawBoard()}
-function teamsB(){const out=[];for(const c of B.codes){const s=decode(c);if(s)out.push(s)}out.sort((x,y)=>x.team-y.team);return out}
+function openBoard(){document.getElementById("shell").style.display="none";board.classList.add("on");document.body.style.background="#1d2b53";drawBoard();startLive()}
+function teamsB(){const out={};for(const t in LIVE)out[t]=LIVE[t];
+  for(const c of B.codes){const s=decode(c);if(s){s.done=6;s.manual=true;out[s.team]=s}}
+  return Object.values(out).sort((x,y)=>x.team-y.team)}
+const ready=(s,v)=>s.done>=v+1;
+function where(s){return s.done>=6?"FINISHED":s.done>=5?"AT THE VERDICT":"IN CHAPTER "+(s.done+1)}
+function partFor(s,v){const c=s.ch4;
+  if(v===0)return sliderMatch(s.a1,CFG.real[1]);
+  if(v===1)return Math.round((sliderMatch(s.a2,CFG.real[2])+(s.grants?100:0))/2);
+  if(v===2)return s.ch3===0?100:0;
+  if(v===3)return 25*((c.desal?1:0)+(c.farm?0:1)+(c.pipes?0:1)+(c.consult?0:1));
+  if(v===4)return s.ch5===3?100:s.ch5===1?50:0;
+  return match(s).total}
+const sbar=(l,p,t)=>`<div class="sb"><span>${l}</span><i><b style="width:${p}%"></b></i><span>${t}</span></div>`;
+function avgBars(R,key){return SECT.map(([k])=>{const p=Math.round(100*R.reduce((x,s)=>x+s[key][k]/CFG.need[k],0)/R.length);return sbar(SHORT[k],p,p+"%")}).join("")}
+function counts(R,labels,f){return labels.map((l,i)=>`<div class="m">${R.filter(s=>f(s)===i).length} OF ${R.length}: ${l}</div>`).join("")}
+function totals(R,v,rev){const n=R.length;let b;
+  if(v===0)b=`<div class="m">AVERAGE SHARE OF NEED MET</div>`+avgBars(R,"a1");
+  else if(v===1)b=`<div class="m">AVERAGE SHARE OF NEED MET</div>`+avgBars(R,"a2")+`<div class="m">${R.filter(s=>s.grants).length} OF ${n} APPROVED THE HOTEL GRANTS</div>`;
+  else if(v===2)b=counts(R,CH3,s=>s.ch3)+`<div class="m">${R.filter(s=>farmSplit(s).plantOk).length} OF ${n} PLANTED POTATOES</div>`;
+  else if(v===3)b=[["desal","DESAL WATER"],["farm","FARM UNIT"],["pipes","PIPES"],["consult","ASKED VILLAGE"]].map(([k,l])=>`<div class="m">${R.filter(s=>s.ch4[k]).length} OF ${n}: ${l}</div>`).join("")
+    +`<div class="m">AVERAGE MONEY LEFT: ${Math.round(R.reduce((x,s)=>x+CFG.budget-spent(s),0)/n)}M</div>`;
+  else if(v===4)b=counts(R,CH5,s=>s.ch5);
+  else{const ms=R.map(meters);b=Object.keys(ms[0]).map(k=>{const p=Math.round(ms.reduce((x,m)=>x+m[k],0)/n);return sbar(k,p,p)}).join("")
+    +`<div class="m">RULE THEY SAID</div>`+counts(R,PRIN,s=>s.claim)+`<div class="m">RULE THE SPLIT SHOWS</div>`+counts(R,PRIN,shown)}
+  if(rev)b+=`<div class="m">AVERAGE CYPRUS MATCH: <span class="tag">${Math.round(R.reduce((x,s)=>x+partFor(s,v),0)/n)}%</span></div>`;
+  return`<div class="col tot"><h3>ALL TEAMS (${n})</h3>${b}</div>`}
 function bars(a){const r=ratios(a);return SECT.map(([k])=>`<div class="sb"><span>${SHORT[k]}</span><i><b style="width:${Math.round(r[k]*100)}%"></b></i><span>${Math.round(r[k]*100)}%</span></div>`).join("")}
 function yes(v,t){return`<span class="tag${v?"":" no"}">${v?"YES":"NO"}</span> ${t}`}
 function colBody(s,v){
@@ -686,27 +758,35 @@ function colBody(s,v){
     (s.team<0?`<div class="m">SPLIT LOOKS LIKE:<br><span class="tag">${PRIN[sh]}</span></div>`:`<div class="m">SAID: <span class="tag no">${PRIN[s.claim]}</span></div><div class="m">SPLIT LOOKS LIKE: <span class="tag${sh===s.claim?"":" no"}">${PRIN[sh]}</span>${sh===s.claim?"":" (!)"}</div>`);
 }
 function drawBoard(msg){
-  const T=teamsB(),v=B.view,rev=!!B.reveal[v];
-  let cols=T.map(s=>{const mt=match(s);return`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3>${colBody(s,v)}${rev?`<div class="m">CYPRUS MATCH${v<5?"":" OVERALL"}: <span class="tag">${v<5?(v===1?Math.round((mt.parts[1]+mt.parts[2])/2):mt.parts[v===0?0:v+1]):mt.total}%</span></div>`:""}</div>`}).join("");
+  const old=document.getElementById("bc"),keep=old?{v:old.value,f:document.activeElement===old}:null;
+  const T=teamsB(),v=B.view,rev=!!B.reveal[v],R=T.filter(s=>ready(s,v));
+  let cols=T.map(s=>`<div class="col"><h3>${emblem(s.team,30,true)}<span>MINISTER ${TEAMS[s.team]}</span></h3>${ready(s,v)
+    ?colBody(s,v)+(v===5&&s.why?`<div class="hl">&ldquo;${esc(s.why)}&rdquo;</div>`:"")+(rev?`<div class="m">CYPRUS MATCH${v<5?"":" OVERALL"}: <span class="tag">${partFor(s,v)}%</span></div>`:"")
+    :`<div class="m">NOT THERE YET.<br>${where(s)}.</div>`}</div>`).join("");
+  if(R.length>1)cols+=totals(R,v,rev);
   if(rev)cols+=`<div class="col cy"><h3>${islandIcon(54,INV)}<span>WHAT CYPRUS DID</span></h3>${colBody(CYPRUS,v)}</div>`;
   let why="";
   if(rev&&v<5)why=`<div class="why2">${esc(REAL[v][0])}<br>${esc(REAL[v][1])}<br><small>${esc(REAL[v][2])}. Bars and unit figures are the game's translation of these decisions.</small></div>`;
-  if(rev&&v===5&&T.length){const best=[...T].sort((x,y)=>match(y).total-match(x).total)[0];
+  if(rev&&v===5&&R.length){const best=[...R].sort((x,y)=>match(y).total-match(x).total)[0];
     why=`<div class="why2">CLOSEST TO THE REAL MINISTER: MINISTER ${TEAMS[best.team]}, ${match(best).total}% MATCH.<br>Closest does not mean right. Was the real minister fair?<br><small>The meters and the principle for Cyprus are the game's own reading of the real choices.</small></div>`}
+  const net=NETON()?(netState==="LIVE"?"LIVE. RUNS APPEAR BY THEMSELVES.":netState==="RETRYING"?"CONNECTION LOST. RETRYING.":"CONNECTING."):"LIVE TRACKING IS OFF. USE RESULT CODES.";
   board.innerHTML=`<h1>${islandIcon(96,INV)}DRY SEASON: THE BOARD</h1>
+   <div class="net">${net} SESSION: ${esc(SESSION)}</div>
+   <div class="sts">${TEAMS.map((n,t)=>{const s=T.find(x=>x.team===t);return`<span class="st${s?"":" off"}">${n}: ${s?where(s):"NOT STARTED"}</span>`}).join("")}</div>
    <div class="bar"><input id="bc" maxlength="12" placeholder="RESULT CODE" autocomplete="off" spellcheck="false" aria-label="Result code"><button class="b" id="add">ADD</button>
-    ${T.map(s=>`<span class="chip">${TEAMS[s.team]}<button data-t="${s.team}" aria-label="Remove ${TEAMS[s.team]}">X</button></span>`).join("")}
+    ${T.filter(s=>s.manual).map(s=>`<span class="chip">${TEAMS[s.team]}<button data-t="${s.team}" aria-label="Remove ${TEAMS[s.team]}">X</button></span>`).join("")}
     ${T.length?"":'<button class="b ghost" id="demo">LOAD DEMO DATA</button>'}<button class="b ghost" id="back">BACK TO GAME</button></div>
-   <div class="msg">${esc(msg||(T.length?"":"TYPE EACH TEAM'S RESULT CODE AND PRESS ADD."))}</div>
+   <div class="msg">${esc(msg||(T.length?"":NETON()?"WAITING FOR MINISTERS.":"TYPE EACH TEAM'S RESULT CODE AND PRESS ADD."))}</div>
    <div class="bar">${VIEWS.map((n,i)=>`<button class="b${i===v?" sel":""}" data-v="${i}">${n}</button>`).join("")}<button class="b" id="rev" style="margin-left:auto">${rev?"HIDE CYPRUS":"REVEAL CYPRUS"}</button></div>
    <div class="cols">${cols||'<div class="col"><h3>NO MINISTERS YET</h3></div>'}</div>${why}`;
-  const inp=document.getElementById("bc"),add=()=>{const s=decode(inp.value);if(!s){SFX.no();drawBoard("THAT CODE DOES NOT CHECK OUT. READ IT AGAIN.");return}
-    B.codes=B.codes.filter(c=>{const o=decode(c);return o&&o.team!==s.team});B.codes.push(encode(s));saveB();SFX.ok();drawBoard("MINISTER "+TEAMS[s.team]+" ADDED.")};
+  const inp=document.getElementById("bc");if(keep){inp.value=keep.v;if(keep.f)inp.focus()}
+  const add=()=>{const s=decode(inp.value);if(!s){SFX.no();drawBoard("THAT CODE DOES NOT CHECK OUT. READ IT AGAIN.");return}
+    B.codes=B.codes.filter(c=>{const o=decode(c);return o&&o.team!==s.team});B.codes.push(encode(s));saveB();SFX.ok();inp.value="";drawBoard("MINISTER "+TEAMS[s.team]+" ADDED.")};
   document.getElementById("add").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter")add()};
   board.querySelectorAll(".chip button").forEach(b=>b.onclick=()=>{B.codes=B.codes.filter(c=>decode(c).team!==+b.dataset.t);saveB();drawBoard()});
   board.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{B.view=+b.dataset.v;SFX.tick();drawBoard()});
   document.getElementById("rev").onclick=()=>{B.reveal[v]=!rev;if(!rev)SFX.fanfare();drawBoard()};
-  document.getElementById("back").onclick=()=>{board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()};
+  document.getElementById("back").onclick=()=>{stopLive();board.classList.remove("on");document.getElementById("shell").style.display="";document.body.style.background="";titleScreen()};
   const d=document.getElementById("demo");if(d)d.onclick=()=>{B.codes=DEMO.map(encode);saveB();drawBoard("DEMO DATA LOADED. REMOVE IT BEFORE CLASS.")};
 }
 const DEMO=[
